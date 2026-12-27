@@ -1,27 +1,21 @@
-// Commentaires sans compte. Mode démo : gardés dans ce navigateur. Mode réel : envoyés au script Google de l'auteur.
+// Discussion et commentaires, sans compte. Les messages sont gardés par le script Google de l'auteur (comments-server/Code.gs).
 (() => {
-  const { endpoint, demo, titles } = window.BLOG;
-  const KEY = 'blog-maths-demo-comments';
+  const { endpoint } = window.BLOG;
+  if (!endpoint) return;
   const h = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-  const local = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
-  const SAMPLE = { id: 'sample', post: 'curves-radko-surfaces', parent: '', name: 'Sample comment', date: '2026-12-27T12:00:00Z', text: 'This is a sample, written to show how a comment looks. Visitors can use LaTeX: $\\dim H^1 = 1+\\sum_p m_p$.\n\nTry the reply button, or write your own below.' };
+
+  // L'auteur ouvre une fois son lien personnel « #author=clé » : le navigateur retient la clé.
+  const KEY = 'blog-author';
+  let key = '';
+  try { key = localStorage.getItem(KEY) || ''; } catch { /* stockage indisponible */ }
+  const given = location.hash.match(/^#author=([a-z0-9]{20,})$/i);
+  if (given) { key = given[1]; try { localStorage.setItem(KEY, key); } catch { /* idem */ } history.replaceState(null, '', location.pathname); }
+
+  const get = async q => { const r = await fetch(`${endpoint}?${q}`); if (!r.ok) throw new Error(r.status); return r.json(); };
   const api = {
-    async list(post) {
-      if (demo) return [SAMPLE, ...local()].filter(c => c.post === post);
-      return (await (await fetch(`${endpoint}?post=${encodeURIComponent(post)}`)).json()).comments;
-    },
-    async recent() {
-      if (demo) return [SAMPLE, ...local()].slice(-8).reverse();
-      return (await (await fetch(`${endpoint}?recent=8`)).json()).comments;
-    },
-    async counts() {
-      if (demo) return [SAMPLE, ...local()].reduce((n, c) => ({ ...n, [c.post]: (n[c.post] || 0) + 1 }), {});
-      return (await (await fetch(`${endpoint}?counts=1`)).json()).counts;
-    },
-    async send(c) {
-      if (demo) { localStorage.setItem(KEY, JSON.stringify([...local(), { ...c, id: crypto.randomUUID?.() || String(Date.now()), date: new Date().toISOString() }])); return { ok: true, visible: true }; }
-      return (await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(c) })).json();
-    },
+    list: async post => (await get('post=' + encodeURIComponent(post))).comments,
+    counts: async () => (await get('counts=1')).counts,
+    send: async c => (await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(key ? { ...c, key } : c) })).json(),
   };
 
   // Le texte des visiteurs n'est jamais interprété comme du HTML.
@@ -45,69 +39,108 @@
   }
   const typeset = n => window.MathJax?.typesetPromise?.([n]).catch(() => {});
   const when = d => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  const plural = (n, word) => `${n} ${n === 1 ? word : word.replace(/y$/, 'ie') + 's'}`;
 
-  function form(post, parent, done) {
+  // start : formulaire complet de la page Discussion (sujet, adresse, message privé).
+  function form(post, parent, done, start = false) {
     const uid = 'c' + Math.random().toString(36).slice(2, 8);
-    const name = h('input', { id: uid + 'n', maxLength: 60, autocomplete: 'off', placeholder: 'Anonymous' });
-    const text = h('textarea', { id: uid + 't', rows: parent ? 4 : 6, maxLength: 5000, required: true });
+    const field = (id, label, input) => [h('label', { htmlFor: input.id = uid + id, textContent: label }), input];
+    const topic = h('input', { maxLength: 140, autocomplete: 'off', className: 'topic-field', required: start });
+    const name = h('input', { maxLength: 60, autocomplete: 'name', placeholder: 'Anonymous' });
+    const email = h('input', { type: 'email', maxLength: 120, autocomplete: 'email' });
+    const text = h('textarea', { rows: parent ? 4 : 6, maxLength: 5000, required: true });
+    const hidden = h('input', { type: 'checkbox', id: uid + 'p' });
     const trap = h('input', { name: 'website', tabIndex: -1, autocomplete: 'off', className: 'trap' }); trap.setAttribute('aria-hidden', 'true');
     const preview = h('div', { className: 'preview', hidden: true });
     const status = h('p', { className: 'status' }); status.setAttribute('role', 'status');
-    const send = h('button', { type: 'submit', textContent: parent ? 'Post reply' : 'Post comment' });
+    const label = () => start ? (hidden.checked ? 'Send privately' : 'Post') : parent ? 'Post reply' : 'Post comment';
+    const send = h('button', { type: 'submit', textContent: label() });
+    hidden.onchange = () => { send.textContent = label(); };
     let timer; text.oninput = () => { clearTimeout(timer); timer = setTimeout(() => { preview.hidden = !text.value.includes('$'); if (!preview.hidden) { preview.replaceChildren(h('p', { className: 'label', textContent: 'Preview' }), body(text.value)); typeset(preview); } }, 350); };
-    const f = h('form', { className: 'comment-form' },
-      h('label', { htmlFor: uid + 'n', textContent: 'Name (optional)' }), name,
-      h('label', { htmlFor: uid + 't', textContent: parent ? 'Your reply' : 'Your comment' }), text, trap,
-      h('p', { className: 'help', textContent: 'No account or email needed. Write formulas between $ signs.' + (demo ? ' Demo: your comment stays in this browser.' : ' Comments appear after the author has read them.') }),
-      preview, send, status);
+    const f = h('form', { className: 'comment-form' + (start ? ' start' : '') },
+      ...(start ? field('s', 'Topic', topic) : []),
+      ...field('t', start ? 'Your message' : parent ? 'Your reply' : 'Your comment', text), preview,
+      ...(key ? [] : field('n', 'Name (optional)', name)),
+      ...(start && !key ? [...field('e', 'Email (optional, never shown, only used to answer you)', email), h('label', { className: 'check' }, hidden, 'Send privately: only the author will read this message')] : []),
+      trap, h('p', { className: 'help', textContent: 'No account needed. Write formulas between $ signs. Messages with a link appear after approval.' }), send, status);
     f.onsubmit = async e => {
       e.preventDefault();
-      if (!text.value.trim()) { status.textContent = 'Write something first.'; text.focus(); return; }
       send.disabled = true; status.textContent = 'Sending…';
       try {
-        const r = await api.send({ post, parent, name: name.value.trim(), text: text.value.trim(), website: trap.value });
+        const r = await api.send({ post, parent, topic: topic.value.trim(), name: key ? AUTHOR : name.value.trim(), email: email.value.trim(), text: text.value.trim(), private: hidden.checked, website: trap.value });
         if (!r.ok) throw new Error(r.error);
-        text.value = ''; preview.hidden = true;
-        status.textContent = r.visible ? 'Comment posted.' : 'Thank you. Your comment will appear once the author has read it.';
-        if (r.visible) done();
-      } catch (err) { status.textContent = 'The comment was not sent. Your text is still here, please try again.'; }
+        text.value = topic.value = ''; preview.hidden = true;
+        status.textContent = r.visible ? 'Your message is posted.' : hidden.checked ? 'Your message was sent to the author.' + (email.value ? '' : ' Without an email address, no answer can reach you.') : 'Thank you. Your message will appear after approval.';
+        if (r.visible) await done(r.id);
+      } catch (err) { status.textContent = err.message === 'too many' ? 'Too many messages at the moment. Your text is still here, please try again in ten minutes.' : 'The message was not sent. Your text is still here, please try again.'; }
       send.disabled = false;
     };
     return f;
   }
+  const AUTHOR = window.BLOG.author;
 
-  async function thread(section) {
-    const post = section.dataset.comments;
-    const list = h('div', { className: 'thread' }), title = section.querySelector('h2');
-    async function refresh() {
-      let all; try { all = await api.list(post); } catch { list.replaceChildren(h('p', { textContent: 'Comments could not be loaded. Reload the page to try again.' })); return; }
-      title.textContent = all.length === 1 ? '1 comment' : all.length ? `${all.length} comments` : 'Comments';
-      const ids = new Set(all.map(c => c.id));
-      const render = (c, depth) => {
-        const name = c.name || 'Anonymous', slot = h('div');
-        const reply = h('button', { className: 'reply', type: 'button', textContent: 'Reply' });
-        reply.onclick = () => { if (slot.firstChild) slot.replaceChildren(); else { slot.append(form(post, c.id, refresh)); slot.querySelector('textarea').focus(); } };
-        const item = h('article', { className: 'comment', id: 'comment-' + c.id }, h('header', {}, icon(name), h('b', { textContent: name, className: 'nomath' }), h('time', { dateTime: c.date, textContent: when(c.date) })), body(c.text), reply, slot);
-        const kids = all.filter(k => k.parent === c.id);
-        if (kids.length) item.append(h('div', { className: depth < 3 ? 'replies' : 'replies flat' }, ...kids.map(k => render(k, depth + 1))));
-        return item;
+  // Un message et ses réponses.
+  function message(c, all, post, refresh, depth = 0) {
+    const name = c.name || 'Anonymous', slot = h('div');
+    const reply = h('button', { className: 'reply', type: 'button', textContent: 'Reply' });
+    reply.onclick = () => { if (slot.firstChild) slot.replaceChildren(); else { slot.append(form(post, c.id, refresh)); slot.querySelector('textarea').focus(); } };
+    const actions = h('p', { className: 'actions' }, reply);
+    if (key) {
+      const hide = h('button', { className: 'reply', type: 'button', textContent: 'Remove' });
+      hide.onclick = async () => {
+        if (hide.dataset.sure) { hide.disabled = true; const r = await api.send({ action: 'hide', id: c.id }).catch(() => ({})); if (r.ok) refresh(); else { hide.disabled = false; hide.textContent = 'Not removed, try again'; } }
+        else { hide.dataset.sure = '1'; hide.textContent = 'Click again to remove'; }
       };
-      const roots = all.filter(c => !c.parent || !ids.has(c.parent));
-      list.replaceChildren(...(roots.length ? roots.map(c => render(c, 0)) : [h('p', { className: 'empty', textContent: 'No comments yet. Questions, corrections and other solutions are welcome.' })]));
-      typeset(list);
+      actions.append(hide);
+    }
+    const item = h('article', { className: 'comment', id: 'comment-' + c.id }, h('header', {}, icon(name), h('b', { textContent: name, className: 'nomath' }), ...(c.author ? [h('span', { className: 'badge', textContent: 'Author' })] : []), h('time', { dateTime: c.date, textContent: when(c.date) })), body(c.text), actions, slot);
+    const kids = all.filter(k => k.parent === c.id);
+    if (kids.length) item.append(h('div', { className: depth < 3 ? 'replies' : 'replies flat' }, ...kids.map(k => message(k, all, post, refresh, depth + 1))));
+    return item;
+  }
+  const failed = () => h('p', { textContent: 'The messages could not be loaded. Reload the page to try again.' });
+  const roots = all => { const ids = new Set(all.map(c => c.id)); return all.filter(c => !c.parent || !ids.has(c.parent)); };
+  function reveal(id) {
+    const target = id && document.getElementById('comment-' + id); if (!target) return;
+    const box = target.closest('details'); if (box) box.open = true;
+    target.scrollIntoView({ block: 'center' });
+  }
+  const linked = () => (location.hash.match(/^#comment-([a-z0-9-]+)$/) || [])[1];
+
+  // Sous un article.
+  async function thread(section) {
+    const post = section.dataset.comments, list = h('div', { className: 'thread' }), title = section.querySelector('h2');
+    async function refresh(id) {
+      let all; try { all = await api.list(post); } catch { list.replaceChildren(failed()); return; }
+      title.textContent = all.length ? plural(all.length, 'comment') : 'Comments';
+      list.replaceChildren(...(all.length ? roots(all).map(c => message(c, all, post, refresh)) : [h('p', { className: 'empty', textContent: 'No comments yet. Questions and corrections are welcome.' })]));
+      await typeset(list); reveal(id);
     }
     section.append(list, form(post, '', refresh));
-    await refresh();
+    await refresh(linked());
+  }
+
+  // Page Discussion : un sujet par ligne, le plus récemment actif en premier.
+  async function forum(section) {
+    const list = h('div', { className: 'topics' }), title = h('h2', { className: 'topics-title', textContent: 'Topics' });
+    async function refresh(id) {
+      let all; try { all = await api.list('discussion'); } catch { list.replaceChildren(failed()); return; }
+      const open = new Set([...list.querySelectorAll('details[open]')].map(d => d.dataset.id));
+      const under = c => [c, ...all.filter(k => k.parent === c.id).flatMap(under)];
+      const topics = all.filter(c => !c.parent).map(c => { const t = under(c); return { c, n: t.length - 1, last: t.map(x => x.date).sort().at(-1) }; }).sort((a, b) => b.last.localeCompare(a.last));
+      list.replaceChildren(...(topics.length ? topics.map(({ c, n, last }) => {
+        const d = h('details', { className: 'topic', open: open.has(c.id) }, h('summary', {}, h('h3', { textContent: c.topic || 'Untitled' }), h('p', { className: 'nomath', textContent: `${c.name || 'Anonymous'}, ${when(c.date)}. ${n ? `${plural(n, 'reply')}, last on ${when(last)}` : 'No reply yet'}` })), message(c, all, 'discussion', refresh));
+        d.dataset.id = c.id; return d;
+      }) : [h('p', { className: 'empty', textContent: 'No topics yet. Yours can be the first.' })]));
+      await typeset(list); reveal(id);
+    }
+    section.append(form('discussion', '', refresh, true), title, list);
+    await refresh(linked());
   }
 
   document.querySelectorAll('[data-comments]').forEach(thread);
-  document.querySelectorAll('[data-recent]').forEach(async ul => {
-    try {
-      const all = (await api.recent()).filter(c => titles[c.post]);
-      if (all.length) ul.replaceChildren(...all.map(c => h('li', { className: 'nomath' }, icon(c.name || 'Anonymous'), h('span', {}, (c.name || 'Anonymous') + ' on ', h('a', { href: ul.dataset.root + titles[c.post][1] + '#comments', textContent: titles[c.post][0] })))));
-    } catch { ul.replaceChildren(h('li', { textContent: 'Comments could not be loaded.' })); }
-  });
+  document.querySelectorAll('#discussion').forEach(forum);
   if (document.querySelector('[data-count]')) api.counts().then(n => document.querySelectorAll('[data-count]').forEach(a => {
-    const k = n[a.dataset.count]; if (k) a.textContent = k === 1 ? '1 comment' : `${k} comments`;
+    const k = n[a.dataset.count]; if (k) a.textContent = plural(k, 'comment');
   })).catch(() => {});
 })();

@@ -11,11 +11,11 @@
 .map .e { left: 80.5%; top: 165px; transform: translate(-100%, -50%); } .map .w { left: 19.5%; top: 165px; transform: translate(0, -50%); }
 .layout { width: min(1120px, 100% - 40px); margin: auto; padding: 46px 0 60px; }
 .cols { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 64px; } .cols h2 { font-size: 27px; margin-bottom: 16px; } .cols section > h2:not(:first-child) { margin-top: 40px; }
-.list li { margin-bottom: 22px; } .list time { order: 2; font-size: 15px; } .list .t { font: 600 22px/1.25 var(--head); } .poster span { display: block; margin-top: 8px; font: 17px/1.4 var(--ui); }
-body.posts main, body.problems main, #comments { max-width: 700px; } main > h1 { font-size: 40px; margin-bottom: 8px; } main > .lead { margin-bottom: 36px; } .teaser { margin-bottom: 46px; } .teaser h2 { font-size: 30px; }
+.list li { margin-bottom: 22px; } .list time { order: 2; font-size: 15px; } .list .t { font: 600 22px/1.25 var(--head); }
+body.posts main, body.discussion main, #comments { max-width: 700px; } main > h1 { font-size: 40px; margin-bottom: 8px; } main > .lead { margin-bottom: 36px; } .teaser { margin-bottom: 46px; } .teaser h2 { font-size: 30px; }
 .post h1 { font-size: 46px; line-height: 1.08; }
 @media (min-width: 1080px) { /* légendes et remarques dans la marge */
-  .posts .prose, .problems .post .prose { position: relative; } .prose figure figcaption { float: right; clear: right; width: 290px; margin: 0 -350px 0 0; padding-top: 10px; border-top: 1px solid var(--rule); text-align: left; }
+  .posts .prose { position: relative; } .prose figure figcaption { float: right; clear: right; width: 290px; margin: 0 -350px 0 0; padding-top: 10px; border-top: 1px solid var(--rule); text-align: left; }
   .prose figure { display: flow-root; overflow: visible; } .prose figure:has(figcaption) { display: grid; position: relative; } .prose figure figcaption { float: none; position: absolute; left: calc(100% + 60px); top: 0; margin: 0; }
 }
 footer { width: min(1120px, 100% - 40px); margin: auto; border-top: 1px solid var(--rule); padding: 20px 0 34px; }
@@ -30,5 +30,3 @@ footer { width: min(1120px, 100% - 40px); margin: auto; border-top: 1px solid va
 .graph svg:has(.node:hover) .edge { opacity: .25; } .graph svg .edge.lit { opacity: 1 !important; stroke: #f0c987; }
 .next { margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--rule); font: 18px/1.45 var(--ui); }
 .block.plain { background: #fbf4e8; border-left: 4px solid #f0c987; } .block.plain .label { color: var(--accent); }
-.posters main { max-width: none; } .posters main > .lead { max-width: 700px; } .posters figure { margin: 0; }
-div.posters { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 40px 44px; } div.posters.mini { grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 12px; }
