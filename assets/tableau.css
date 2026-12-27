@@ -7,8 +7,9 @@
 .map a, .map span { position: absolute; transform: translate(-50%, -50%); text-align: center; } .map .v { font: 600 29px/1.12 var(--head); max-width: 34%; padding: 0 6px; background: var(--board); z-index: 1; } .map .a { font: italic 400 20px/1.2 var(--body); color: var(--dust); } .map a.a { color: #f0c987; }
 @media (min-width: 761px) { .map .v { width: max-content; } }
 .map a:hover { text-decoration: underline; }
-.nw { left: 18%; top: 48px; } .ne { left: 82%; top: 48px; } .sw { left: 18%; top: 282px; } .se { left: 82%; top: 282px; } .n { left: 50%; top: 26px; } .s { left: 50%; top: 306px; }
-.map .e { left: 80.5%; top: 165px; transform: translate(-100%, -50%); } .map .w { left: 19.5%; top: 165px; transform: translate(0, -50%); }
+.c1 { left: 11%; } .c2 { left: 50%; } .c3 { left: 88.5%; } .r1 { top: 48px; } .r2 { top: 282px; } .map .a { white-space: nowrap; }
+.e1 { left: 30.5%; } .e2 { left: 69.5%; } .map .a.r1 { top: 27px; } .map .a.r2 { top: 304px; } .map .d1, .map .d2, .map .d3 { top: 165px; transform: translate(0, -50%); } .d1 { left: 12.2%; } .d2 { left: 51.2%; } .map .d3 { left: 87.8%; transform: translate(-100%, -50%); }
+.map .tall { display: none; } .map sub { font-size: .7em; line-height: 0; }
 .layout { width: min(1120px, 100% - 40px); margin: auto; padding: 46px 0 60px; }
 .cols { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 64px; } .cols h2 { font-size: 27px; margin-bottom: 16px; } .cols section > h2:not(:first-child) { margin-top: 40px; }
 .list li { margin-bottom: 22px; } .list time { order: 2; font-size: 15px; } .list .t { font: 600 22px/1.25 var(--head); }
@@ -19,7 +20,7 @@ body.posts main, body.discussion main, #comments { max-width: 700px; } main > h1
   .prose figure { display: flow-root; overflow: visible; } .prose figure:has(figcaption) { display: grid; position: relative; } .prose figure figcaption { float: none; position: absolute; left: calc(100% + 60px); top: 0; margin: 0; }
 }
 footer { width: min(1120px, 100% - 40px); margin: auto; border-top: 1px solid var(--rule); padding: 20px 0 34px; }
-@media (max-width: 760px) { :root { --size: 19px; } .cols { grid-template-columns: minmax(0, 1fr); gap: 36px; } .post h1 { font-size: 34px; } .map { height: 330px; } .map .v { font-size: clamp(16px, 4.4vw, 24px); max-width: 38%; padding: 0 4px; } .map .a { font-size: 16px; } .map .n { width: 26%; top: 20px; } .map .s { width: 26%; top: 312px; } }
+@media (max-width: 760px) { :root { --size: 19px; } .cols { grid-template-columns: minmax(0, 1fr); gap: 36px; } .post h1 { font-size: 34px; }  }
 .board .title { max-width: 640px; text-wrap: balance; }
 .papers main { max-width: none; } .papers main > .lead { max-width: 700px; }
 .list .ref { font: 16px/1.45 var(--ui); } .list.papers { max-width: 760px; margin-top: 44px; }
@@ -30,3 +31,7 @@ footer { width: min(1120px, 100% - 40px); margin: auto; border-top: 1px solid va
 .graph svg:has(.node:hover) .edge { opacity: .25; } .graph svg .edge.lit { opacity: 1 !important; stroke: #f0c987; }
 .next { margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--rule); font: 18px/1.45 var(--ui); }
 .block.plain { background: #fbf4e8; border-left: 4px solid #f0c987; } .block.plain .label { color: var(--accent); }
+@media (max-width: 960px) { .map { width: min(460px, 100% - 40px); height: 490px; padding-bottom: 26px; } .map .wide { display: none; } .map .tall { display: block; height: 490px; } .map .v { font-size: clamp(16px, 4.9vw, 25px); padding: 0; max-width: none; background: none; white-space: nowrap; } .map .a { font-size: 17px; }
+  .c1.r1, .c2.r1, .c3.r1 { left: 23%; } .c1.r2, .c2.r2, .c3.r2 { left: 77%; } .map .c1 { top: 45px; } .map .c2 { top: 245px; } .map .c3 { top: 445px; }
+  .map .a.e1 { top: 135px; } .map .a.e2 { top: 355px; } .map .a.r1 { left: 23.5%; transform: translate(-100%, -50%); white-space: normal; text-align: right; width: 24%; } .map .a.r2 { left: 76.5%; transform: translate(0, -50%); white-space: normal; text-align: left; width: 24%; }
+  .map .d1, .map .d2, .map .d3 { left: 50.5%; transform: translate(-50%, -50%); } .map .d1 { top: 22px; } .map .d2 { top: 222px; } .map .d3 { top: 422px; left: 48%; } }
