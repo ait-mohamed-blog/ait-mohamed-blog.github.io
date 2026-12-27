@@ -75,7 +75,7 @@ At a root of unity, the noncommutative algebra is spread over an ordinary plane.
 The centre is commutative, but it still carries a trace of noncommutativity. Let $q$ move slightly away from the root of unity $\zeta$, say $q=\zeta(1+\hbar)$ with $\hbar$ small. The elements $x^\ell$ and $y^\ell$ no longer commute, and their commutator is divisible by $\hbar$. Dividing by $\hbar$ and then setting $\hbar=0$ leaves a function on the plane:
 $$\{X,Y\}=\frac{x^\ell y^\ell-y^\ell x^\ell}{\hbar}\Big|_{\hbar=0}.$$
 
-This is a **Poisson bracket**, the operation that classical mechanics uses to write equations of motion. Quantum mechanics obtains it in the same way, as the first-order term of a commutator. Here $\{X,Y\}=c\,XY$ for a nonzero constant $c$. [Problem 2](../problems/bracket-on-the-centre.html) asks for the constant.
+This is a **Poisson bracket**, the operation that classical mechanics uses to write equations of motion. Quantum mechanics obtains it in the same way, as the first-order term of a commutator. Each of the $\ell$ letters $y$ crosses each of the $\ell$ letters $x$, so $y^\ell x^\ell=q^{\ell^2}x^\ell y^\ell$ with $q^{\ell^2}=(1+\hbar)^{\ell^2}=1+\ell^2\hbar+O(\hbar^2)$. Hence $\{X,Y\}=-\ell^2\,XY$, which is not zero.
 
 ```tikz Two readings of the same two lines. On the left, the points where the algebra is not Azumaya. On the right, the points where the bracket vanishes.
 \begin{tikzpicture}[line width=.8pt,>=Stealth]

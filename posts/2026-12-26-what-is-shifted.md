@@ -32,7 +32,7 @@ Algebra keeps track of the double point through functions. A polynomial $g(x)$, 
 
 For $f'=0$ the quotient is all of $k[x]$, the functions on the line. The information that is still missing is the *relation* that was used twice: we imposed $p=0$, and then $p=0$ again. The derived intersection remembers it. Its functions form a complex of two terms
 $$k[x]\cdot\xi\;\longrightarrow\;k[x],\qquad \xi\longmapsto f'(x),$$
-with $k[x]$ in degree $0$ and a new variable $\xi$ in degree $-1$. If $f'\neq0$, multiplication by $f'$ is injective, and the complex says the same thing as the quotient $k[x]/(f')$. If $f'=0$, the variable $\xi$ survives. One dimension in degree $0$ and one in degree $-1$ make $1-1=0$, the expected number. [Problem 3](../problems/derived-critical-locus.html) asks for the computation.
+with $k[x]$ in degree $0$ and a new variable $\xi$ in degree $-1$. If $f'\neq0$, multiplication by $f'$ is injective, and the complex says the same thing as the quotient $k[x]/(f')$. If $f'=0$, the variable $\xi$ survives. One dimension in degree $0$ and one in degree $-1$ make $1-1=0$, the expected number.
 
 ::: plain
 When two spaces meet badly, the set of common points is too poor. The derived intersection adds variables of negative degree, which record the equations that were redundant. With them, the count of dimensions is always the expected one.

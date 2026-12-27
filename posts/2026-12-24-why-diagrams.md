@@ -1,9 +1,9 @@
 ---
-title: Why draw diagrams, and why make posters
+title: Why draw diagrams
 date: 2026-12-24
 category: On writing
 tags: exposition, diagrams
-summary: A diagram states what goes where and can be checked in any order. A poster forces the choice of one question and one picture.
+summary: A diagram states what goes where and can be checked in any order.
 ---
 
 Here is a sentence: "Every map from $A$ to $C$ that sends $B$ to zero factors in a unique way through the quotient of $A$ by $B$." It is correct, but it usually has to be read more than once. Here is the same statement as a picture.
@@ -64,21 +64,3 @@ A commutative diagram shows how objects are related. Another kind of picture sho
 ```
 
 Such a picture does not replace the proof. It tells the reader which statement the proof has to establish, and it is what remains when the details are forgotten.
-
-## Why posters
-
-A talk can recover from a slow start. A poster cannot, because the reader decides in a few seconds whether to stop. This leaves room for one question, one picture and one answer, in that order. If a paper resists this, the main result is often not yet stated in its simplest form.
-
-```tikz The layout used for every poster of this site. The centre is read first and can be read alone.
-\begin{tikzpicture}[line width=.7pt]
-\draw[mute] (0,0) rectangle (10,6.6);
-\fill[leaf] (0,5.6) rectangle (10,6.6); \node[white] at (5,6.1) {\small title and authors};
-\fill[tint] (2.7,1.9) rectangle (7.3,5.4); \node[align=center] at (5,4.75) {one question}; \draw[ochre,line width=1.2pt] (4.2,3) circle (.55) (5.7,3) ellipse (.8 and .45); \node at (5,2.15) {\small one picture};
-\fill[leaf] (2.7,1.2) rectangle (7.3,1.75); \node[white] at (5,1.475) {\small one answer};
-\fill[sand] (2.7,.25) rectangle (7.3,1.05); \node at (5,.65) {\small when it holds, when it fails};
-\foreach \y in {4.9,4.5,4.1,3.7,3.3,2.9} \draw[mute,line width=1.6pt] (.4,\y)--(2.3,\y); \node[align=center] at (1.35,1.9) {\small the setting};
-\foreach \y in {4.2,3.1,2} \draw[leaf,fill=tint] (7.7,\y) rectangle (9.6,\y+.85); \node[align=center] at (8.65,1.45) {\small the theorems};
-\end{tikzpicture}
-```
-
-The [posters page](../posters.html) applies the rule to each of the ten papers explained here.

@@ -5,7 +5,6 @@ order: 9
 category: Papers explained
 papertitle: Generalized homogeneous derivations on graded rings
 paper: 2412.17187
-status: To appear in Siberian Mathematical Journal
 tags: noncommutative algebra, graded rings, derivations
 summary: Two operations can each send homogeneous polynomials to homogeneous polynomials while their sum does not, and asking them to preserve every degree repairs this.
 ---
@@ -310,7 +309,7 @@ The limits are those of the hypotheses. The commutativity theorems need an abeli
 
 ## References
 
-- Y. Ait Mohamed, *Generalized homogeneous derivations on graded rings*, to appear in Siberian Math. J., [arXiv:2412.17187](https://arxiv.org/abs/2412.17187).
+- Y. Ait Mohamed, *Generalized homogeneous derivations on graded rings*, [arXiv:2412.17187](https://arxiv.org/abs/2412.17187).
 - Y. Ait Mohamed, *On graded rings with homogeneous derivations*, Rev. Un. Mat. Argentina, [doi:10.33044/revuma.4934](https://doi.org/10.33044/revuma.4934).
 - M. Ashraf, A. Ali, S. Ali, *Some commutativity theorems for rings with generalized derivations*, Southeast Asian Bull. Math. 31 (2007), 415–421.
 - M. Brešar, *On the distance of the composition of two derivations to the generalized derivations*, Glasgow Math. J. 33 (1991), 89–93.
