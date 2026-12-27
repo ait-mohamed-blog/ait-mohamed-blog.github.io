@@ -118,7 +118,8 @@ const home = () => `<div class="cols"><section><h2>Papers explained</h2>${list(p
 function build(out) {
   fs.rmSync(out, { recursive: true, force: true });
   for (const d of ['posts', 'problems', 'posters', 'assets']) fs.mkdirSync(path.join(out, d), { recursive: true });
-  const write = (f, s) => fs.writeFileSync(path.join(out, f), s);
+  const canonical = f => site.url + (f === 'index.html' ? '' : f);
+  const write = (f, s) => fs.writeFileSync(path.join(out, f), f.endsWith('.html') ? s.replace('</title>', `</title>\n<link rel="canonical" href="${canonical(f)}">`) : s);
   for (const f of ['base.css', 'tableau.css', 'applets.js', 'comments.js']) fs.copyFileSync(at('assets', f), path.join(out, 'assets', f));
   for (const f of posters.flatMap(p => ['html', 'pdf', 'png'].map(e => `${p.slug}.${e}`))) fs.copyFileSync(at('posters', f), path.join(out, 'posters', f));
   write('index.html', shell({ root: '', here: 'home', title: site.title, main: home() }));
@@ -127,6 +128,12 @@ function build(out) {
   write('posters.html', shell({ root: '', here: 'posters', title: `Posters | ${site.title}`, main: `<h1>Posters</h1><p class="lead">One page per paper. Read the centre first: a question, one picture, and the answer. The columns give the setting and the theorems. Every poster is printable in A0.</p><div class="posters">${posters.map(p => `<figure><a href="posters/${p.slug}.html"><img src="posters/${p.slug}.png" alt="Poster: ${esc(p.title)}" width="1200" height="849" loading="lazy"></a><figcaption><b>${esc(p.title)}</b><br>${esc(p.authors)}<br><a href="posters/${p.slug}.pdf">PDF</a>${link(p.slug) ? `, <a href="${link(p.slug)}">explanation</a>` : ''}</figcaption></figure>`).join('')}</div>` }));
   for (const p of everything) write(p.href, article(p));
   write('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(site.title)}</title><link>${site.url}</link><description>${esc(site.tagline)}</description>${everything.map(p => `<item><title>${esc(p.title)}</title><link>${site.url}${p.href}</link><guid>${site.url}${p.href}</guid><pubDate>${new Date(p.date + 'T12:00:00Z').toUTCString()}</pubDate><description>${esc(p.summary || '')}</description></item>`).join('')}</channel></rss>`);
+  // Plan du site pour les moteurs de recherche : pages, articles, problèmes et posters.
+  const latest = everything.map(p => p.date).sort().at(-1);
+  const pages = [...['index.html', 'papers.html', 'problems.html', 'posters.html'].map(f => [f, latest]), ...everything.map(p => [p.href, p.date]), ...posters.map(p => [`posters/${p.slug}.html`, posts.find(q => q.slug === p.slug)?.date || latest])];
+  write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(([f, d]) => `<url><loc>${esc(canonical(f))}</loc><lastmod>${d}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+  write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site.url}sitemap.xml\n`);
+  if (site.googleVerification) fs.writeFileSync(path.join(out, `${site.googleVerification}.html`), `google-site-verification: ${site.googleVerification}.html\n`);
   write('.nojekyll', '');
   // Liens internes : signaler ceux qui ne mènent nulle part (souvent un texte encore en brouillon).
   for (const f of fs.readdirSync(out, { recursive: true }).filter(f => f.endsWith('.html')))
