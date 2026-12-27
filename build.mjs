@@ -43,13 +43,13 @@ const header = (root, here) => `
 const link = slug => posts.find(p => p.slug === slug)?.href;
 const MAP = root => {
   const A = (cls, slug, text) => link(slug) ? `<a class="${cls}" href="${root}${link(slug)}">${text}</a>` : `<span class="${cls}">${text}</span>`;
+  const P = (d, box, cls) => `<svg class="${cls}" viewBox="0 0 ${box}" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="tip-${cls}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="currentColor" stroke-width="1.4"/></marker></defs><g fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#tip-${cls})">${d.map(q => `<path d="${q}"/>`).join('')}</g></svg>`;
   return `<div class="map" role="navigation" aria-label="Map of the subject">
-  <svg viewBox="0 0 1000 330" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="currentColor" stroke-width="1.4"/></marker></defs>
-  <g fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#tip)"><path d="M345 48H655"/><path d="M820 92V238"/><path d="M655 282H345"/><path d="M180 238V92"/></g></svg>
-  ${A('v nw', 'group-graded-ore', 'Noncommutative<br>algebras')}${A('v ne', 'decorated-quiver-varieties', 'Poisson<br>manifolds')}
-  ${A('v sw', 'what-is-shifted', '0-shifted<br>Poisson')}${A('v se', 'one-shifted-coisotropics', '1-shifted<br>symplectic stacks')}
-  ${A('a n', 'section-ideals-ore', 'semiclassical limit')}${A('a e', 'one-shifted-coisotropics', 'integration')}
-  ${A('a s', 'curves-radko-surfaces', 'intersect Lagrangians')}${A('a w', 'one-shifted-coisotropics', 'quantization')}</div>`;
+  ${P(['M225 48H385', 'M775 48H615', 'M110 92V238', 'M500 92V238', 'M890 92V238', 'M225 282H385', 'M765 282H615'], '1000 330', 'wide')}${P(['M88 88V182', 'M88 402V308', 'M262 88V182', 'M262 402V308', 'M146 45H206', 'M146 245H206', 'M146 445H196'], '350 490', 'tall')}
+  ${A('v c1 r1', 'one-shifted-coisotropics', 'Infinitesimal<br>coisotropics')}${A('v c2 r1', 'what-is-shifted', 'Homotopy<br>Poisson algebras')}${A('v c3 r1', 'one-shifted-coisotropics', '<i>A</i><sub>∞</sub>-algebras')}
+  ${A('v c1 r2', 'curves-radko-surfaces', '1-shifted<br>coisotropics')}${A('v c2 r2', 'decorated-quiver-varieties', 'Poisson<br>algebras')}${A('v c3 r2', 'group-graded-ore', 'Noncommutative<br>algebras')}
+  ${A('a e1 r1', 'one-shifted-coisotropics', 'brackets')}${A('a e2 r1', 'one-shifted-coisotropics', 'semiclassical limit')}${A('a e1 r2', 'one-shifted-coisotropics', 'invariant functions')}${A('a e2 r2', 'section-ideals-ore', 'semiclassical limit')}
+  ${A('a d1', 'one-shifted-coisotropics', 'integration')}${A('a d2', 'one-shifted-coisotropics', 'degree 0')}${A('a d3', 'one-shifted-coisotropics', 'degree 0')}</div>`;
 };
 
 // Le graphe des articles (graph.json) : une flèche A -> B signifie que B cite et utilise A.
