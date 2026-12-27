@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 // Construit le blog.   npm run build  -> public/ (sans les brouillons)
 //                      npm run preview -> public/ (brouillons compris)
 import fs from 'node:fs';
@@ -33,6 +34,7 @@ const niceDate = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { d
 
 /* ---------- Gabarits ---------- */
 const OPEN = Boolean(site.commentsEndpoint);
+const ver = f => crypto.createHash('sha1').update(fs.readFileSync(at('assets/' + f))).digest('hex').slice(0, 8);
 const FONTS = 'family=Alegreya:ital,wght@0,400;0,600;1,400&family=Alegreya+Sans:wght@400;500;700';
 const nav = (root, here) => [['index.html', 'Home', 'home'], ['papers.html', 'Papers', 'papers'], ...(OPEN ? [['discussion.html', 'Discussion', 'discussion']] : []), ['feed.xml', 'RSS', 'rss']]
   .map(([h, l, k]) => `<a href="${root}${h}"${k === here ? ' aria-current="page"' : ''}>${l}</a>`).join('');
@@ -79,7 +81,7 @@ function shell({ root, here, title, summary, main }) {
 <link rel="alternate" type="application/rss+xml" title="${esc(site.title)}" href="${root}feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?${FONTS}&display=swap">
-<link rel="stylesheet" href="${root}assets/base.css"><link rel="stylesheet" href="${root}assets/tableau.css">
+<link rel="stylesheet" href="${root}assets/base.css?v=${ver('base.css')}"><link rel="stylesheet" href="${root}assets/tableau.css?v=${ver('tableau.css')}">
 <script>window.BLOG=${JSON.stringify({ endpoint: site.commentsEndpoint, author: site.title.replace(/ Blog$/, '') }).replace(/</g, '\\u003c')};
 window.MathJax={loader:{load:['ui/safe']},tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']],macros:{g:'\\\\mathfrak{g}',R:'\\\\mathbb{R}',Z:'\\\\mathbb{Z}'}},options:{ignoreHtmlClass:'nomath'}};</script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" async></script>
