@@ -1,8 +1,8 @@
 {
   "title": "Ait Mohamed Blog",
-  "tagline": "Papers explained, problems and diagrams in shifted symplectic geometry and noncommutative algebra",
+  "tagline": "Papers explained with diagrams and open to discussion, in shifted symplectic geometry and noncommutative algebra",
   "url": "https://ait-mohamed-blog.github.io/",
   "home": "https://yassine-aitmohamed.github.io/",
-  "commentsEndpoint": "",
+  "commentsEndpoint": "https://script.google.com/macros/s/AKfycbwBtp8U1oeQc197B1fxiza5g9AGylW2knlcKlo6nPyYSVlI43gQaSYek3h4VoJaAOei/exec",
   "googleVerification": "googlea045a36258d6eb39"
 }
