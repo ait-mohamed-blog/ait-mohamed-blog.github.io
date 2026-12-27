@@ -76,7 +76,7 @@ const meta = (p, root) => `<p class="meta"><time datetime="${p.date}">${niceDate
 const source = p => p.doi ? `<a href="https://doi.org/${p.doi}">doi:${p.doi}</a>` : `<a href="https://arxiv.org/abs/${p.paper}">arXiv:${p.paper}</a>`;
 const teaser = (p, root) => `<article class="teaser"><h2><a href="${root}${p.href}">${p.kind === 'problem' ? `Problem ${p.number}. ` : ''}${p.titleHtml}</a></h2>${meta(p, root)}<div class="prose">${root ? p.intro : p.intro.replaceAll('href="../', 'href="')}</div>${p.more ? `<p class="readmore"><a href="${root}${p.href}">${p.kind === 'problem' ? 'Hints, solution and discussion' : 'Read the rest of this post'}</a></p>` : ''}</article>`;
 const line = (p, root) => `<li><div><a class="t" href="${root}${p.href}">${p.kind === 'problem' ? `Problem ${p.number}. ` : ''}${p.titleHtml}</a><p>${md.renderInline(p.summary || '')}</p></div></li>`;
-const paperLine = p => `<li><div><a class="t" href="${p.href}">${p.titleHtml}</a><p>${md.renderInline(p.summary || '')}</p><p class="ref">On <i>${esc(p.papertitle)}</i>${p.with ? `, with ${esc(p.with)}` : ''}. ${esc(p.status || '')}, ${source(p)}</p></div></li>`;
+const paperLine = p => `<li><div><a class="t" href="${p.href}">${p.titleHtml}</a><p>${md.renderInline(p.summary || '')}</p><p class="ref">On <i>${esc(p.papertitle)}</i>${p.with ? `, with ${esc(p.with)}` : ''}. ${p.status ? esc(p.status) + ', ' : ''}${source(p)}</p></div></li>`;
 
 function shell({ root, here, title, summary, main }) {
   return `<!DOCTYPE html>
@@ -103,7 +103,7 @@ window.MathJax={loader:{load:['ui/safe']},tex:{inlineMath:[['$','$']],displayMat
 
 function article(p) {
   const root = '../';
-  const paper = p.papertitle ? `<p class="paper">On the paper <i>${esc(p.papertitle)}</i>${p.with ? `, with ${esc(p.with)}` : ''}. ${esc(p.status || '')}, ${source(p)}${posterOf(p) ? `. <a href="${root}posters/${p.slug}.html">Poster</a>` : ''}</p>` : '';
+  const paper = p.papertitle ? `<p class="paper">On the paper <i>${esc(p.papertitle)}</i>${p.with ? `, with ${esc(p.with)}` : ''}. ${p.status ? esc(p.status) + ', ' : ''}${source(p)}${posterOf(p) ? `. <a href="${root}posters/${p.slug}.html">Poster</a>` : ''}</p>` : '';
   const draft = p.draft ? '<p class="draft">Draft. The author still has to check this text before it is published.</p>' : '';
   const i = papers.indexOf(p), next = i >= 0 ? papers[i + 1] : null;
   return shell({ root, here: p.kind === 'problem' ? 'problems' : 'posts', title: `${p.title} | ${site.title}`, summary: p.summary, main: `
