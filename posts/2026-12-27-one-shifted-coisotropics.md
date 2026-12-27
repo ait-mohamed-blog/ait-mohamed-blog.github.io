@@ -340,7 +340,7 @@ The complexes are
 $$\mathfrak a_{\mathsf c_1}=(\R,0),\qquad \mathfrak a_{\mathsf c_2}=(\Omega^\bullet(S^1),d_{\mathrm{dR}}).$$
 Their first cohomology groups are $0$ and $\R$, so the two $P_\infty$-algebras are not even quasi-isomorphic. The homotopy algebra remembers the presentation.
 
-Theorem D can be tested here too. Since $\mathfrak a_{\mathsf c_2}$ has no elements of degree two, $\mu_0=0$ automatically. But $H^1(B_{\mathsf c_2})=\R$, so the last part of the theorem does not apply, even though the invariant algebra $\R$ has nothing to deform. The vanishing conditions are sufficient, and the paper does not claim more.
+Theorem D can be tested here too. Since $\mathfrak a_{\mathsf c_2}$ has no elements of degree two, $\mu_0=0$ automatically. But $H^1(B_{\mathsf c_2})=\R$, so the last part of the theorem does not apply, even though the invariant algebra $\R$ has nothing to deform. The vanishing conditions are sufficient.
 
 ## Why the theorems hold
 
@@ -406,13 +406,11 @@ Theorem C uses only the first half of Theorem 2.3, namely that $B_{\mathsf c}$ i
 
 The left column is the same argument for pre-Poisson submanifolds, first classical, then quantum. Theorem D is the quantum pre-Poisson case applied to the graph $\Delta$, with the local models used a second time to compare choices. Theorem C enters as the semiclassical limit.
 
-## What it is useful for, and where it stops
+## What it is useful for
 
 The first use is reduction. Quasi-symplectic groupoids cover ordinary, Poisson-Lie and group-valued moment maps. Hamiltonian reduction, reduction along a submanifold (Crooks and Mayrand) and reduction of strong Dirac maps (Bălibanu and Mayrand) all lead to 1-shifted coisotropics over a point, under the regularity hypotheses recalled in the paper. For those, the regularity condition is automatic. Theorems C and D then supply a homotopy Poisson algebra and a curved quantization of the reduction data, even if the reduced space is singular. In a given case one can compute $H^1(B_{\mathsf c})$ and $H^2(B_{\mathsf c})$, and if both vanish the invariant functions have a star product.
 
 A second use is explicit geometry. The follow-up paper on [curves in Radko surfaces](curves-radko-surfaces.html) works on Poisson surfaces, where every curve is coisotropic, and asks what the brackets and the subgroupoids remember about a curve.
-
-Some limits are stated in the text. The local models are built under the regularity hypothesis, so Theorems C and D do not cover kernels of varying rank. The $P_\infty$-algebra is not a Morita invariant, by the example of the circle. Finally, Remark 3.16 notes that the functoriality of Theorem B could be formalized on a genuine category through the Wehrheim-Woodward construction, and leaves this aside.
 
 ## References
 

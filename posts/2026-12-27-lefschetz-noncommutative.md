@@ -342,7 +342,7 @@ Let $K$ be the cone of positive linear combinations of $x_1,\dots,x_n$ in $A_q^1
 2. If there are real numbers $\lambda_2,\dots,\lambda_n\notin\{0,-1\}$ with $q_{ij}=\lambda_j$ for all $i<j$, then every linear combination of $x_1,\dots,x_n$ with nonzero coefficients satisfies the hard Lefschetz property on $A_q$.
 :::
 
-Part 1 gives the full package, signs included, for parameters that come from one number per variable. Part 2 gives only bijectivity, for a different family. It allows negative parameters.
+Part 1 gives the full package, signs included, for parameters that come from one number per variable. Part 2 gives the bijectivity for a different family, which allows negative parameters.
 
 Part 1 is Theorem C, because the coboundary condition describes exactly the algebras $A_q$ that are Zhang twists of a commutative algebra. Part 2 adds one variable at a time. If $\ell'$ has the hard Lefschetz property on $R'$ and $ta=\lambda^{\lvert a\rvert}at$, then left multiplication by $\ell'+ct$ on $R'[t]/(t^e)$ is
 $$L_{\ell'}\otimes 1+c\,\lambda^{\deg}\otimes T ,$$
@@ -413,17 +413,9 @@ In the middle, Theorem C needs the mixed statements of Lemma 2.1 and a lemma on 
 
 On the right, Theorem 7.9 identifies the lowering operator, with the help of a criterion for an operator to shift the filtration (Proposition 7.4) and of the explicit structure of $M$ over $B$ (Proposition 7.8). Only the first arrows from the theorem of Amini, Huh and Larson are drawn, but it is quoted at almost every level.
 
-## What it is good for, and what is open
+## What it is good for
 
 For combinatorics, the group version (Theorem B with Proposition 4.3) turns inequalities between multiplicities into inclusions of representations. The multiplicities in a decomposition are representations of the stabilisers whenever the piece extends, and the relative Lefschetz maps between them are equivariant and injective up to the middle degree. For noncommutative invariant theory, Theorem D gives Hodge-type positivity on a family of finite-dimensional Frobenius algebras that come from group coactions.
-
-There are also negative results. For a nonabelian dual reflection group of order $8$, the covariant ring is still a twist of a commutative algebra, but the twist preserves no cone suitable for Theorem C, and for some parameters the twisted Hodge–Riemann relations fail for some elements $\ell$.
-
-The paper leaves several points undecided.
-
-- It is not known whether (A4) can be replaced by commutation up to an automorphism of $C$, as the sign example suggests.
-- The Clifford theory is carried out when the endomorphism algebra of $N$ is $\mathbb R$. For $\mathbb C$ and $\mathbb H$ a crossed product should replace the twisted group algebra, and that case is not developed.
-- For several simple reflections at once, a weighted sum of Demazure operators gives $f_\eta$ in the computed cases of two commuting reflections in types $A_3$ and $B_3$. In the computed noncommuting cases (types $A_2$, $A_3$ and $B_3$), $f_\eta$ is no linear combination of Demazure operators, and the paper does not describe it in other terms.
 
 ## References
 

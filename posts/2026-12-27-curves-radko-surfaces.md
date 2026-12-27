@@ -419,7 +419,7 @@ To each curve we attach the arrows between its points. When two points approach 
 
 The graph has two halves, joined at the top by the normal forms of a contact. The left half goes from the explicit groupoid to the subgroupoid of a curve, the intersections and the modular period. In the right half, the brackets and the cohomology of $\lambda_1$ feed both parts of Theorem D. The proof of Theorem D uses the map $\Phi$ from changes of neighbourhood to isomorphisms and its effect on brackets (Proposition 2.8). Theorem A adds the converse, a test that decides from the isomorphism alone whether it comes from geometry.
 
-## What each structure retains, and where the paper stops
+## What each structure retains
 
 | Structure | What it retains |
 |:--|:--|
@@ -431,8 +431,6 @@ The graph has two halves, joined at the top by the normal forms of a contact. Th
 The table is a practical guide. To decide whether two curves have equivalent algebras, count their contacts with multiplicity. To decide whether a curve can be straightened, look for a tangency. To decide whether two curves have a clean shifted intersection, compare their tangent lines with $D$ at the common points. For someone working in shifted Poisson geometry, Radko surfaces thus provide a family of examples where both the groupoids and the brackets can be written down.
 
 There are links with neighbouring subjects. For transverse contacts, the dimension of $H^1$ agrees with the Mazzeo-Melrose formula for $b$-manifolds, and when all contacts have the same order it agrees with the cohomology of Scott's $b^k$-manifolds. When the curve meets $D$, the same number gives the first differentiable cohomology of the subgroupoid, through the van Est map.
-
-The paper also marks where it stops. Curves meeting $D$ in infinitely many points without containing a component are left out, since the intersection can then be an arbitrary closed subset of $D_j$. The normal form of the bivector is formal along the curve, and no statement is made on an actual neighbourhood. The regularized volume, the third of Radko's invariants, does not appear in these intersections.
 
 ## References
 

@@ -351,13 +351,13 @@ Proposition 2.1 feeds nearly everything. Theorem 3.1 needs nothing else, and The
 
 For Theorem 3.5, Lemma 2.8 shows that $d_1$ has central values. Then $[d_1(x),x]=0$, and the last part of the proof of Theorem 3.3 applies. This is why Theorem 3.5 asks only that the characteristic be different from $2$. Theorem 4.3 is not drawn. It relies on Proposition 2.2.
 
-## What it is useful for, and where it stops
+## What it is useful for
 
 The results apply to rings that the classical theorems exclude. An example is the ring $R$ of the elements $A+Bg$, where $A,B\in M_2(\mathbb R)$ and $g$ commutes with matrices and satisfies $g^2=1$. With $A$ in degree $0$ and $Bg$ in degree $1$, it is gr-prime. It is not prime, because $(1+g)R(1-g)=0$. Since it is 2-torsion free and not commutative, Theorem 3.3 says that no nonzero homogeneous derivation of $R$ satisfies $[d(x),x]\in Z(R)$ for all $x$.
 
 The same reasoning gives a practical test. Let $R$ be a noncommutative gr-prime ring that is 2-torsion free, or graded by a group without elements of order $2$. To show that a homogeneous derivation $d$ of $R$ is zero, it is enough to check that $[d(x),x]$ is central for all $x$ in one nonzero graded ideal.
 
-The paper formulates no open problems. It leaves aside maps slightly more general than derivations, for example the sum of a derivation and a multiplication by a fixed element. The [second paper](generalized-homogeneous-derivations.html) starts there, and it finds that homogeneity interacts badly with addition.
+The [second paper](generalized-homogeneous-derivations.html) treats more general maps, for example the sum of a derivation and a multiplication by a fixed element.
 
 ## References
 

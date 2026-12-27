@@ -358,11 +358,9 @@ The condition $\delta(\ell)=0$ can always be arranged. For an arbitrary $\delta\
 
 Everything starts from the explicit grading of Proposition 2.1. The left half of the graph is formal: the universal property gives the three isomorphisms of Corollaries 2.7 to 2.9, and it also gives the evaluation map that rules out gr-simplicity for inner derivations. The right half rests on Lemma 2.10. The two halves meet in the simplicity theorem, where Proposition 3.3 supplies the necessary conditions of both criteria. Theorem 1.11 also borrows from the proof of Proposition 3.3 the ideals $\mathfrak b[t;\delta]$. Theorem 1.14 is outside the graph. It uses the grading formula, a direct computation with corners, and the algebraic characterization of graded equivalence by Abrams, Ruiz and Tomforde.
 
-## What it is for, and what remains
+## What it is for
 
 The first result decides whether a ring $R[t;\delta]$ inherits the grading of its coefficients, and it gives the grading. The simplicity criterion then reduces a question about polynomials of arbitrary degree to two checks on $R$: which graded ideals are stable, and whether $\delta$ is a commutator with an element of $R_\gamma$. Both are often easy when the components of $R$ are small, as in the dihedral example. The Weyl algebra and its matrix versions are covered by one statement.
-
-Two restrictions remain in the paper. The criterion in arbitrary characteristic assumes that the centre is a graded subring, and for a nonabelian grading group this can fail. The Morita section assumes that $\Gamma$ is abelian because the theorem of Abrams, Ruiz and Tomforde is stated in that case. Its algebraic part does not use commutativity, and an extension of the full theorem to arbitrary groups is expected, but the paper notes that no proof is available yet.
 
 One can also twist the multiplication further and allow a ring endomorphism, $tx=\sigma(x)t+\delta(x)$. Then $\sigma$ may absorb the conjugation by $\gamma$, and the degree of $t$ no longer has to commute with the degrees of $R$. That case is treated in a later paper, explained in [this post](group-graded-ore.html).
 

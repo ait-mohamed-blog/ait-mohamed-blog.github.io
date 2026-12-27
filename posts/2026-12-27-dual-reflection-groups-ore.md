@@ -360,13 +360,13 @@ $$\lvert G\rvert=\frac{r_1\cdots r_n}{\prod_{i\geq2}\lvert K_{i-1}\cap\langle c_
 
 Theorem B is the centre of the graph. It has two inputs of different nature: Theorem A, which is homological, and Lemma 4.3, which is the comparison of two monomials with one label. Theorem C is an induction on Theorem B, and Proposition 4.6 keeps track of the generators $f_g$ along the way. From there two independent branches leave. On the left, the covariant ring is computed one variable at a time, and the minimal resolution of Proposition 6.4 gives the growth of its Ext-algebra. On the right, Theorem E combines the normal form of Theorem C with a direct description of the quiver and with the localization at the Jacobian. Proposition 7.15 needs only the structure theory of Kirkman, Kuzmanovich and Zhang, and it holds for every dual reflection group.
 
-## What it allows one to do, and where it stops
+## What it allows one to do
 
 The criterion produces examples. To find dual reflection groups of a given iterated Ore extension, one writes the group presented by the homogeneity of its relations and looks for finite quotients in which the orders multiply correctly. No homological computation is needed. The covariant rings obtained in this way are finite-dimensional Frobenius algebras with an explicit basis. For quantum affine spaces they are the truncated algebras whose Hodge-type properties are studied in [the post on Lefschetz modules](lefschetz-noncommutative.html).
 
 There is also a geometric reading, in which $B_e\subseteq B$ plays the role of the quotient map of an affine space by a finite group. The extension is free of rank $\lvert G\rvert$, and the covariant ring is its fibre over the origin. Inverting the Jacobian gives a Hopf–Galois extension, the algebraic form of a principal bundle.
 
-The hypothesis to keep in mind is compatibility: all the results on groups assume that the coefficient algebra is graded and that the Ore variables are homogeneous. If only the coefficient algebra is graded, a homogeneous variable $t'=\lambda t+a$ always exists, at the price of an inner change of $\delta$. Beyond that, the methods stop. The paper points to a dual reflection group of order $16$ in dimension four, constructed by Goetz, Kirkman, Moore and Vashaw, whose algebra is a double Ore extension in a presentation that is not homogeneous for the grading. Outside iterated Ore extensions with homogeneous variables, the paper settles neither the question on complete intersections nor the conjecture on binomial relations.
+The results on groups hold when the coefficient algebra is graded and the Ore variables are homogeneous. If only the coefficient algebra is graded, a homogeneous variable $t'=\lambda t+a$ always exists, at the price of an inner change of $\delta$.
 
 ## References
 

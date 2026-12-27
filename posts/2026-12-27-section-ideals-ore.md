@@ -462,7 +462,7 @@ Almost everything in the second graph rests on Proposition 3.6 and Lemma 3.7. Th
 
 Theorem A is not used in these proofs. Its role is to explain where $w$ comes from: Example 2.25 identifies it as the generator of a section ideal. The link with the centre is general. When $\sigma$ has finite order $m$, the $m$-th power of a normal generator of the section ideal is always central.
 
-## What it allows one to do, and where it stops
+## What it allows one to do
 
 Theorem A turns a proof of non-simplicity into a computation. Given an Ore extension of a commutative ring with $\sigma\neq\mathrm{id}$, one finds $u$, then its denominators, and obtains explicit elements of a proper ideal. Over a Krull domain, whether one element suffices becomes a question about divisor classes, for which there are standard tools.
 
@@ -473,8 +473,6 @@ A forbidden change of variable leaves an ideal in the algebra, and the paper des
 :::
 
 The coincidence between ramification and the non-Azumaya locus is special to this family. The paper recalls an order in $M_2(k[x])$, the matrices whose lower left entry is divisible by $x$, that fails to be Azumaya at $x=0$ although its generic Brauer class is trivial.
-
-One question is stated as open. The chain $\Lambda_1(u)\subseteq\Lambda_2(u)\subseteq\cdots$ becomes stationary at some index $N_{\mathrm{stab}}$ when $R$ is noetherian, and $J_\delta$ is then generated as a right ideal in degrees at most $N_{\mathrm{stab}}$. Let $N_{\mathrm{gen}}$ be the smallest degree bound that suffices. The two numbers agree when either is $1$. Whether they agree in general is not known. The paper also leaves the cases $\sigma\neq\mathrm{id}$ and $\sigma=\mathrm{id}$ side by side, without a common framework.
 
 ## References
 

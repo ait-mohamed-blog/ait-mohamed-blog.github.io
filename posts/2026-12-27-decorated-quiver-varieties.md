@@ -547,15 +547,13 @@ Lemma 4.11 contains two facts about the groups $\Phi(H_x)$. They can only grow n
 
 The picture leaves out the uses of Theorem A and Proposition 3.4 that only describe leaves and dimensions. It also omits Lemma 4.9, which translates central families into the language of Theorem 4.5, and Proposition 5.2, which gives the explicit equations of $X_a$ for the second half of Theorem D.
 
-## What it is useful for, and where it stops
+## What it is useful for
 
 For Poisson geometry, the paper provides algebraic families in which integrability can be decided from a lattice and a linear subspace. For the representation theory of quivers, it separates the properties of a family that belong to the Poisson manifold from those that belong to its presentation. Integrability is of the first kind. The closedness of the leaves and the cohomology in Theorem F are of the second.
 
 The examples reach further. For generic levels of $\widetilde D_4$, the leaves are moduli spaces of irreducible rank-two Fuchsian residues, and lines of levels give integrable or non-integrable families of them (Example 5.9). When $a$ is nonreal, $X_a$ is a Poisson manifold of proper type with noncompact leaves. Section 6 also applies to the Gelfand–Cetlin data of Crooks and Pound.
 
-Some points are left aside explicitly. The star product of Theorem F quantizes the smooth real structure $4\operatorname{Re}\Pi$, and it is not compared with algebraic quantum Hamiltonian reduction. The nonvanishing of $H^1$ or $H^2$ for the original presentation does not show that an obstruction is actually nonzero.
-
-Finally, Theorem C concerns affine spaces of levels. For a curved $L$ the monodromy groups are still computed, but local uniform discreteness has to be checked. For curves of levels in type $A_2$, the case of the triangle, this is done in Proposition 5.10. With $\theta$ generic, the family is integrable exactly when the slope of the curve is at no point real and irrational.
+Finally, Theorem C concerns affine spaces of levels, and the monodromy groups are also computed for a curved $L$. Proposition 5.10 treats the curves of levels in type $A_2$, the case of the triangle. With $\theta$ generic, the family is integrable exactly when the slope of the curve is at no point real and irrational.
 
 ## References
 

@@ -295,7 +295,7 @@ For Theorem 4.8, the lemma applies with $S=\mathfrak a$ and $c_{(x,z_1)}(z)=[z,z
 
 The graph has two parts, joined at Theorem 4.2. On the left, the two failures motivate the definition of gr-generalized derivations, and the structural results follow by checking that sums, brackets and products keep each degree. On the right, the main tool is Proposition 2.1 of the earlier paper: in a gr-prime ring, if $aRb=0$ and one of the two elements is homogeneous, then one of them is zero. The proofs of Theorems 4.8 and 4.9 also use this proposition directly. Theorem 4.5 takes another route and reduces to the graded version of Herstein's theorem, applied to $d_2$ alone.
 
-## Modules, and where the notion stops
+## Modules
 
 The last section carries the definitions to a graded module $M$ over $R$. The condition becomes
 $$F_M(rm)=d(r)\,m+r\,F_M(m)\qquad(r\in R,\ m\in M),$$
@@ -304,8 +304,6 @@ a Leibniz rule like the one satisfied by a covariant derivative along a vector f
 When $R$ is commutative, the tensor product $M\otimes_RN$ carries the map $F_M\otimes1+1\otimes F_N$. Neither term is well defined alone. In $M\otimes_RN$ the elements $rm\otimes n$ and $m\otimes rn$ are equal, but $F_M\otimes1$ sends the first to $rF_M(m)\otimes n+d(r)m\otimes n$ and the second to $F_M(m)\otimes rn$. The extra term $d(r)m\otimes n$ appears once on each side when the two maps are added, so the sum is well defined. This works because both maps have the same associated derivation. Theorem 5.13 assembles rings, modules and maps into one category.
 
 The paper thus gives a common language for derivations, multiplications and Leibniz-type operators in the graded setting, and it separates two demands that are easily confused. The commutativity theorems need only that homogeneous elements go to homogeneous elements. The algebraic structure needs the preservation of degrees. A related condition, in which all degrees move by the same amount, decides when a [differential polynomial ring](graded-differential-polynomial-rings.html) is graded.
-
-The limits are those of the hypotheses. The commutativity theorems need an abelian grading group, gr-primeness and nonzero associated derivations, and Theorem 4.5 needs characteristic different from $2$. The examples above show what happens without them. The paper does not list open problems.
 
 ## References
 
