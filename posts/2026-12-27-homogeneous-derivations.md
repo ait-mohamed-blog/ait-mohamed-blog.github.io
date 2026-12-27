@@ -18,6 +18,14 @@ Many rings come with such a sorting, called a grading. The paper asks whether Po
 
 <!--more-->
 
+## The problem in simple words
+
+In a ring, the product $xy$ may differ from the product $yx$. To prove that a ring is commutative, one would have to compare these products for all pairs of elements. Posner's theorem gives a shorter way. It is enough to find one map $d$ that is not zero, that satisfies the product rule of the derivative, and such that each element commutes with its image.
+
+The theorem has a hypothesis on the ring, called primeness, which says that two nonzero elements cannot annihilate each other. Some natural rings fail this hypothesis, but only because of elements that are sums of parts of different kinds. If the ring is sorted into parts, and we look only at elements of a single part, the hypothesis is satisfied. The aim of the paper is to prove the theorems for these rings too.
+
+We first explain, on two by two matrices, why a derivation gives information on commutativity. We then define rings sorted into parts, state the theorems, and show the main steps of the proofs. The proofs use only the product rule and one observation on degrees, so they can be followed line by line.
+
 ```tikz The ring of the matrices $a+bg$, drawn as a plane with coordinates $a$ and $b$. The two parts of the grading are the green axes. The zero divisors fill the two red diagonals, which meet the axes only at $0$.
 \begin{tikzpicture}[>=Stealth,line width=.6pt,every node/.style={font=\small}]
 \draw[rust,line width=1.1pt] (-2.1,-2.1)--(2.1,2.1);
@@ -44,6 +52,10 @@ A **derivation** of a ring $R$ is a map $d\colon R\to R$ that respects sums and 
 The **centre** $Z(R)$ is the set of the elements that commute with everything. Posner's hypothesis is slightly weaker than the one quoted above. It says that $[d(x),x]$ lies in $Z(R)$ for every $x$.
 
 Why should this force commutativity? In the commutator $[d(x),x]$, both entries depend on $x$. Replace $x$ by a sum $x+y$ and then by a product, and the product rule turns one condition on each $x$ into many relations between different elements. In a ring with few zero divisors, these relations leave only two possibilities: $d=0$, or all commutators vanish.
+
+Let us see how this starts. Write $f(x)=[d(x),x]$ and suppose that $f(x)=0$ for every $x$. For a sum we find
+$$f(x+y)=f(x)+f(y)+[d(x),y]+[d(y),x].$$
+The first three terms are zero, so $[d(x),y]+[d(y),x]=0$ for all $x$ and $y$. We began with a condition on one element, and we now have a relation between any two elements. This relation is the starting point of the proof given at the end of the post.
 
 ::: example Two by two matrices
 Let $R=M_2(\mathbb R)$, let $e_{ij}$ be the matrix with a single $1$ in position $(i,j)$, and let $d(x)=[e_{11},x]$. A direct computation gives
@@ -189,6 +201,8 @@ A graded ring is a ring whose elements are sorted into parts, and mixed elements
 
 ## The theorems over gr-prime rings
 
+In this section, we state the four theorems for gr-prime rings and test them on small examples. The proofs are explained in the next section.
+
 The first result answers a preliminary question. Composing two derivations usually does not give a derivation, because $(fg)''=f''g+2f'g'+fg''$ contains a middle term. When can it happen?
 
 ::: theorem Theorem 3.1 (Posner's first theorem, graded)
@@ -197,6 +211,8 @@ Let $R$ be a gr-prime ring of characteristic different from $2$, and let $d_1$, 
 
 It happens only in the trivial case. Characteristic $2$ must be excluded, as the middle term $2f'g'$ suggests. Take the matrices $a+bg$ of the opening with entries in $\Z/2$ in place of $\mathbb R$. They form a gr-prime ring, and $d(a+bg)=bg$ is a homogeneous derivation with $d\circ d=d$. So $d\circ d$ is a derivation, although $d\neq0$.
 
+The derivative of polynomials shows what happens. Applied twice to $x\cdot x$ it gives $2$. If the second derivative satisfied the product rule, the result would be $x''\,x+x\,x''=0$. The two values differ, so the second derivative is not a derivation. The theorem says that this failure is the rule in every gr-prime ring of characteristic different from $2$.
+
 For the second theorem of Posner, one more condition enters. An abelian group is **2-torsion free** if $2x=0$ holds only for $x=0$. Every algebra over $\mathbb R$ or $\mathbb C$ has this property, and so does every algebra over a field of characteristic different from $2$. The alternative condition concerns the degrees. The group $G$ has no element of order $2$ if $g^2=e$ holds only for the neutral element $e$. This is the case of $\Z$ and $\Z/3$, and it is not the case of $\Z/2$ or $\Z/4$. It is enough that one of the two conditions holds.
 
 ::: theorem Theorem 3.3 (Posner's second theorem, graded)
@@ -204,6 +220,8 @@ Let $R$ be a gr-prime ring, and assume that $R$ is 2-torsion free or that $G$ ha
 :::
 
 The condition is imposed only on $I$, and the conclusion concerns all of $R$. If $[d(x),x]=0$ for all $x\in I$, the assumption on $R$ or $G$ is not needed.
+
+We can test the statement on $M_2(\mathbb R)$ with the $\Z/4$-grading and $d(x)=[e_{11},x]$. The ring is gr-prime and has no 2-torsion, and $d$ is homogeneous and nonzero. Since the ring is not commutative, the hypothesis on $[d(x),x]$ must be false. We have already found an element for which it is false, namely $x=e_{11}+e_{12}$, where $[d(x),x]=-e_{12}$ is not central.
 
 The word "gr-prime" cannot be dropped. Let $R=\mathbb C[X]\times M_2(\mathbb C)$, graded by $\Z$ with $X^n$ in degree $n$, the diagonal matrices in degree $0$, $e_{12}$ in degree $1$ and $e_{21}$ in degree $-1$. Let $d(P,M)=(P',0)$. This derivation is homogeneous and nonzero, and $[d(x),x]=0$ for all $x$, because $d(x)$ is central. The ring is not commutative. The derivation lives on the first factor and sees nothing of the second.
 
@@ -225,7 +243,7 @@ Let $R$ be a gr-prime ring and $I$ a nonzero graded ideal. If two homogeneous de
 
 In this theorem the derivations may be zero. The hypothesis then says that all products $xy$ with $x,y\in I$ are central, which is already enough. Without gr-primeness this fails. In the ring of the real matrices $\begin{pmatrix}a&b\\0&0\end{pmatrix}$, with $a$ in degree $0$ and $b$ in degree $1$, let $I$ be the ideal of the multiples of $e_{12}$ and let $d_1=d_2=0$. All products of two elements of $I$ are $0$, but $[e_{11},e_{12}]=e_{12}$.
 
-## The key step: one homogeneous factor suffices
+## One homogeneous factor suffices
 
 The proofs begin as in the classical case, with substitutions that lead to an identity of the form $aRb=0$. In a gr-prime ring this gives information only if we can reach homogeneous elements. The following fact does most of the work.
 
@@ -234,6 +252,8 @@ Let $R$ be gr-prime and $aRb=0$, where at least one of $a$, $b$ is homogeneous. 
 :::
 
 Suppose that $b\neq0$ is homogeneous and write $a=\sum_ga_g$. For homogeneous $r$, the terms $a_grb$ of the sum $arb=0$ have different degrees, so each of them vanishes. Hence $a_gRb=0$, and $a_g=0$ for every $g$.
+
+In the ring of the opening, take $a=1+g$, which is not homogeneous. Suppose that $aRb=0$ for a homogeneous $b$. Then $(1+g)\,b=0$. If $b$ is a multiple of $1$, the terms $b$ and $gb$ lie in different parts, so each of them is zero and $b=0$. The same argument applies if $b$ is a multiple of $g$. The product $(1+g)(1-g)=0$ is not a counterexample, because $1-g$ is not homogeneous either.
 
 ```tikz Why one homogeneous factor is enough. The parts $a_g$, $a_h$, $a_k$ of $a$ have different degrees. Multiplying by homogeneous $r$ and $b$ keeps them in different boxes, so a sum equal to $0$ is $0$ in each box.
 \begin{tikzpicture}[>=Stealth,line width=.6pt,every node/.style={font=\small}]
@@ -255,7 +275,7 @@ Suppose that $b\neq0$ is homogeneous and write $a=\sum_ga_g$. For homogeneous $r
 
 Suppose that $d_1d_2$ is a derivation. Expand $d_1d_2(xz)$ with the product rule for $d_2$ and then for $d_1$, and compare with the product rule for $d_1d_2$. Two terms remain:
 $$d_2(x)d_1(z)+d_1(x)d_2(z)=0\qquad(x,z\in R).$$
-Replacing $x$ by $xy$ and using this relation again gives
+Replace $x$ by $xy$. By the product rule, $d_2(xy)\,d_1(z)=d_2(x)\,y\,d_1(z)+x\,d_2(y)\,d_1(z)$, and similarly with $d_1$ and $d_2$ exchanged. The two terms that begin with $x$ add up to $x\,\bigl(d_2(y)d_1(z)+d_1(y)d_2(z)\bigr)$, which is zero by the relation we started from. The other two terms give
 $$d_2(x)\,y\,d_1(z)+d_1(x)\,y\,d_2(z)=0\qquad(x,y,z\in R).$$
 
 Take $z=x$. Replacing $y$ by $s\,d_2(x)\,t$ and using the identity twice leads to $2\,d_2(x)\,s\,d_1(x)\,t\,d_2(x)=0$, and the factor $2$ can be removed. Take $d_2$ to be the homogeneous derivation and $x=r$ homogeneous. Then $d_2(r)$ is homogeneous, and two applications of Proposition 2.1 give $d_1(r)=0$ or $d_2(r)=0$.
@@ -274,7 +294,9 @@ The assumption on $R$ or $G$ is used in the third stage. If $b_1$ and $b_2$ have
 
 ### From zero to commutativity
 
-Once $[d(x),x]=0$ on $I$, we have $[d(x),y]+[d(y),x]=0$ for $x,y\in I$. Replacing $y$ by $yx$, and then by $zy$, gives
+Once $[d(x),x]=0$ on $I$, we have $[d(x),y]+[d(y),x]=0$ for $x,y\in I$, as explained at the beginning. Replace $y$ by $yx$. Since $d(x)$ commutes with $x$, we have
+$$\begin{aligned}{}[d(x),yx]&=[d(x),y]\,x,\\ [d(yx),x]&=[d(y),x]\,x+[y,x]\,d(x).\end{aligned}$$
+The sum of the two lines is zero, and so is $\bigl([d(x),y]+[d(y),x]\bigr)x$. Hence $[y,x]\,d(x)=0$. Now replace $y$ by $zy$ with $z\in R$. Since $[zy,x]=z[y,x]+[z,x]y$, the first term disappears and we obtain
 $$[z,x]\,y\,d(x)=0\qquad(x,y\in I,\ z\in R).$$
 For homogeneous $x$, Proposition 2.1 shows that $x$ is central or $d(x)=0$. As in Theorem 3.1, the alternative does not depend on $x$. If $d(I)=0$, then $d=0$ by Lemma 2.6, which is excluded. So $I$ is a nonzero central graded ideal, and Proposition 2.1(3) shows that $R$ is commutative.
 

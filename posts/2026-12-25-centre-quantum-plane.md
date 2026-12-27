@@ -20,13 +20,18 @@ qplane
 
 ## The centre
 
-The **centre** of an algebra is the set of elements that commute with all others. To find it, move $x$ and $y$ across a monomial. Each exchange of a $y$ with an $x$ costs one factor $q$:
+The **centre** of an algebra is the set of elements that commute with all others. To find it, we move $x$ and $y$ across a monomial. Each exchange of a $y$ with an $x$ costs one factor $q$:
 $$\begin{aligned}y\cdot x^ay^b&=q^{a}\,x^ay^b\cdot y,\\ x^ay^b\cdot x&=q^{b}\,x\cdot x^ay^b.\end{aligned}$$
+
+The first line comes from applying the rule $yx=q\,xy$ several times. For $a=2$,
+$$y\,x^2=(yx)\,x=q\,x\,(yx)=q\cdot q\,x^2y=q^2\,x^2y .$$
+The letter $y$ has crossed two letters $x$, and each crossing has produced one factor $q$. With $a$ letters it produces $q^a$. The second line is obtained in the same way, by moving $x$ to the left across $b$ letters $y$.
+
 So $x^ay^b$ is central exactly when $q^a=q^b=1$. The factor attached to a monomial depends only on its own exponents, so an element is central if and only if each of its monomials is.
 
 If $q$ is not a root of unity, the condition forces $a=b=0$, and only the constants are central. Suppose now that $q$ is a **primitive $\ell$-th root of unity**, which means that $q^\ell=1$ and no smaller positive power equals $1$. Then $a$ and $b$ must be multiples of $\ell$, and the centre is the polynomial ring
 $$Z=k[X,Y],\qquad X=x^\ell,\quad Y=y^\ell .$$
-Every monomial $x^ay^b$ is a central one times a monomial with both exponents smaller than $\ell$. There are $\ell^2$ of these, so the algebra is free of rank $\ell^2$ over its centre.
+Every monomial $x^ay^b$ is a central one times a monomial with both exponents smaller than $\ell$. For $\ell=3$, for instance, $x^7y^5=x^6y^3\cdot xy^2=X^2Y\cdot xy^2$. We divide each exponent by $\ell$, the quotients go to the centre, and the remainders are smaller than $\ell$. There are $\ell^2$ possible pairs of remainders, so the algebra is free of rank $\ell^2$ over its centre.
 
 ```tikz The case $\ell=3$. The green monomials generate the centre. Every monomial is a green one times one of the nine in the shaded square.
 \begin{tikzpicture}[scale=.72,line width=.7pt]
@@ -42,6 +47,8 @@ Every monomial $x^ay^b$ is a central one times a monomial with both exponents sm
 ## A family of matrix algebras
 
 The centre is a polynomial ring in two variables, so it is the ring of functions on an ordinary plane with coordinates $X$ and $Y$. Let $k$ be algebraically closed. Choosing a point of this plane means giving values to $X$ and $Y$, and what remains is an algebra of dimension $\ell^2$. The quantum plane is thus a family of finite-dimensional algebras, one over each point.
+
+Let us make this concrete for $\ell=2$. Every element of the algebra is a combination of $1,x,y,xy$ whose coefficients are polynomials in $X=x^2$ and $Y=y^2$. If we decide that $X=4$ and $Y=9$, the coefficients become numbers, and we are left with combinations $a+bx+cy+d\,xy$. They are multiplied with the rules $x^2=4$, $y^2=9$ and $yx=-xy$. This is the algebra over the point $(4,9)$, and it has dimension four. Another point gives other numbers in the same rules, hence another algebra of dimension four.
 
 ::: example The case $q=-1$
 Here $\ell=2$ and $yx=-xy$. Choose a number $\alpha$ and a value of $Y$, and consider the matrices
@@ -76,6 +83,8 @@ The centre is commutative, but it still carries a trace of noncommutativity. Let
 $$\{X,Y\}=\frac{x^\ell y^\ell-y^\ell x^\ell}{\hbar}\Big|_{\hbar=0}.$$
 
 This is a **Poisson bracket**, the operation that classical mechanics uses to write equations of motion. Quantum mechanics obtains it in the same way, as the first-order term of a commutator. Each of the $\ell$ letters $y$ crosses each of the $\ell$ letters $x$, so $y^\ell x^\ell=q^{\ell^2}x^\ell y^\ell$ with $q^{\ell^2}=(1+\hbar)^{\ell^2}=1+\ell^2\hbar+O(\hbar^2)$. Hence $\{X,Y\}=-\ell^2\,XY$, which is not zero.
+
+The computation can be followed for $\ell=2$. Put $q=-(1+\hbar)$. Moving $y^2$ across $x^2$ takes four exchanges, so $y^2x^2=q^4\,x^2y^2$, and $q^4=(1+\hbar)^4=1+4\hbar+\cdots$. The commutator $x^2y^2-y^2x^2$ is therefore $-4\hbar\,x^2y^2$ plus terms that contain $\hbar^2$. We divide by $\hbar$, set $\hbar=0$, and find $\{X,Y\}=-4\,XY$.
 
 ```tikz Two readings of the same two lines. On the left, the points where the algebra is not Azumaya. On the right, the points where the bracket vanishes.
 \begin{tikzpicture}[line width=.8pt,>=Stealth]

@@ -17,6 +17,10 @@ B \arrow[r,hook]\arrow[dr,rust,"0"'] & A \arrow[r,two heads]\arrow[d,"f"] & A/B 
 
 The picture separates what is given from what is claimed. It names each object once and puts it in one place. Every post on this blog contains pictures for this reason, and this one explains what they are asked to do.
 
+To read it, start at $A$ and follow the arrows to $C$. There are two ways to go: directly by $f$, or first to $A/B$ and then along the dashed arrow. The statement says that the dashed arrow exists, that there is only one, and that the two ways give the same result.
+
+Here is a case with numbers. Take $A=\mathbb Z$, let $B$ be the multiples of $6$, and let $f$ send an integer to its remainder modulo $3$. A multiple of $6$ has remainder $0$, so $f$ sends $B$ to zero. The dashed arrow goes from the integers modulo $6$ to the integers modulo $3$. It sends the class of $n$ to the remainder of $n$ modulo $3$. If we replace $n$ by $n+6$, the class is the same, and so is the remainder modulo $3$. This is where the hypothesis on $B$ is used. The map is unique because the class of $n$ has to go to $f(n)$.
+
 <!--more-->
 
 ## Reading in any order
@@ -34,9 +38,11 @@ A' \arrow[r] & B' \arrow[r] & C'
 
 The picture carries the hypotheses. The sentence has to name every object before it can say anything about them.
 
+The proof can be read on the picture as well. When the right square is cartesian, a point of $B$ is a pair made of a point $b'$ of $B'$ and a point $c$ of $C$ with the same image in $C'$. Suppose that the left square is cartesian too. Then a point of $A$ is a point $a'$ of $A'$ together with a point $b=(b',c)$ of $B$, where $b'$ is the image of $a'$. Since $b'$ is determined by $a'$, only the pair $(a',c)$ matters, and the condition is that $a'$ and $c$ have the same image in $C'$. This is what it means for the large rectangle to be cartesian. The other direction is the same argument read backwards.
+
 ## What a good diagram does
 
-**It fixes the types.** An arrow drawn the wrong way is visible at once, while a wrong composition in a formula can survive several readings.
+**It fixes the types.** An arrow drawn the wrong way is easy to see, while a wrong composition in a formula can survive several readings.
 
 **It shows the missing arrow.** Many constructions amount to filling in a dashed arrow. The diagram shows what this arrow has to be compatible with, as in the quotient above.
 
@@ -63,4 +69,6 @@ A commutative diagram shows how objects are related. Another kind of picture sho
 \end{tikzpicture}
 ```
 
-Such a picture does not replace the proof. It tells the reader which statement the proof has to establish, and it is what remains when the details are forgotten.
+On the left, the three points are the roots of a polynomial of degree three, and moving the points only permutes its roots. On the right, if the set of roots of a polynomial is preserved by the moves and contains one of the points, it contains all of them. A nonzero polynomial has finitely many roots, so there is no such polynomial.
+
+The picture does not replace the proof. It tells the reader which statement the proof has to establish.

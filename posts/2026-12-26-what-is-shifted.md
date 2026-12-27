@@ -8,13 +8,13 @@ summary: One theorem about intersecting Lagrangians explains why reducing a symp
 
 Draw the parabola $y=x^2$ and the horizontal axis. They touch at one point, but algebra counts two: the equation $x^2=0$ has a double root. Now replace the parabola by the axis itself. The two curves meet along a whole line, and no counting seems possible.
 
-In both cases the set of common points has lost information. In the first case it forgets that the contact is double. In the second case it forgets that two curves in a plane are expected to meet in points, and that something has gone wrong. Derived geometry replaces the set of common points by a richer object, which keeps this information. Shifted symplectic geometry studies the structure carried by such objects. Its central theorem says that an intersection of this kind is again symplectic, in a sense where the symplectic form has a *degree*, and that intersecting lowers the degree by one.
+In both cases the set of common points has lost information. In the first case it does not show that the contact is double. In the second case it does not show that two curves in a plane are expected to meet in points, and that something has gone wrong. Derived geometry replaces the set of common points by a richer object, which keeps this information. Shifted symplectic geometry studies the structure carried by such objects. Its central theorem says that an intersection of this kind is again symplectic, in a sense where the symplectic form has a *degree*, and that intersecting lowers the degree by one.
 
 This post explains the two words "symplectic" and "shifted", and what the theorem is good for.
 
 <!--more-->
 
-## What the set of common points forgets
+## What the set of common points does not show
 
 Let $f$ be a polynomial in one variable $x$, and draw in the plane with coordinates $(x,p)$ the axis $p=0$ and the curve $p=f'(x)$. They meet where $f'(x)=0$, that is, at the critical points of $f$.
 
@@ -30,9 +30,13 @@ Let $f$ be a polynomial in one variable $x$, and draw in the plane with coordina
 
 Algebra keeps track of the double point through functions. A polynomial $g(x)$, seen on the intersection, only matters modulo $f'$. For $f'=x$ the quotient $k[x]/(x)$ has dimension one, and for $f'=x^2$ the quotient $k[x]/(x^2)$ has dimension two.
 
-For $f'=0$ the quotient is all of $k[x]$, the functions on the line. The information that is still missing is the *relation* that was used twice: we imposed $p=0$, and then $p=0$ again. The derived intersection remembers it. Its functions form a complex of two terms
+The dimension two can be seen directly. Modulo $x^2$, the polynomial $5+3x+7x^2-x^3$ becomes $5+3x$. Two numbers are left, the value at the origin and the first derivative there. At a simple crossing only the value is left. So functions on the intersection see that the parabola and the axis touch, and do not merely cross.
+
+For $f'=0$ the quotient is all of $k[x]$, the functions on the line. The information that is still missing is the *relation* that was used twice: we imposed $p=0$, and then $p=0$ again. The derived intersection keeps it. Its functions form a complex of two terms
 $$k[x]\cdot\xi\;\longrightarrow\;k[x],\qquad \xi\longmapsto f'(x),$$
-with $k[x]$ in degree $0$ and a new variable $\xi$ in degree $-1$. If $f'\neq0$, multiplication by $f'$ is injective, and the complex says the same thing as the quotient $k[x]/(f')$. If $f'=0$, the variable $\xi$ survives. One dimension in degree $0$ and one in degree $-1$ make $1-1=0$, the expected number.
+with $k[x]$ in degree $0$ and a new variable $\xi$ in degree $-1$. If $f'\neq0$, multiplication by $f'$ is injective, and the complex says the same thing as the quotient $k[x]/(f')$. If $f'=0$, the variable $\xi$ is not eliminated. One dimension in degree $0$ and one in degree $-1$ make $1-1=0$, the expected number.
+
+A **complex** is a sequence of spaces with a map from each one to the next, such that two consecutive maps compose to zero. What matters is its cohomology: at each place, the elements sent to zero, modulo those that come from the previous place. In our complex there is one arrow. In degree $0$ the cohomology is $k[x]/(f')$, the functions on the ordinary intersection. In degree $-1$ it consists of the multiples $g(x)\,\xi$ with $g f'=0$. For $f'=x^2$ the only such $g$ is $0$. For $f'=0$ every $g$ is allowed. The part of degree $-1$ thus appears exactly when the second equation adds nothing to the first.
 
 ::: plain
 When two spaces meet badly, the set of common points is too poor. The derived intersection adds variables of negative degree, which record the equations that were redundant. With them, the count of dimensions is always the expected one.
@@ -45,6 +49,8 @@ A **symplectic form** on a space of even dimension is a rule that measures the s
 A **Lagrangian** is a subspace of half the dimension on which all areas vanish. In the plane, every curve is a Lagrangian, since a curve has only one direction at each point. This is why the pictures above are pictures of Lagrangian intersections. In general the graph of $df$ is a Lagrangian in the cotangent bundle, which is the space of positions and momenta.
 
 The condition on directions can be stated as an isomorphism. A symplectic form $\omega$ sends a tangent vector $v$ to the linear form $\omega(v,\cdot)$, and it identifies the tangent space with its dual.
+
+In the plane, take $\omega=dx\wedge dp$, the signed area. The vector $v=(1,0)$ is sent to the linear form that reads the $p$-coordinate of the other vector, because the parallelogram spanned by $(1,0)$ and $(a,b)$ has area $b$. The vector $(0,1)$ is sent to minus the $x$-coordinate. The two linear forms are independent, so no information is lost. This is what nondegenerate means.
 
 ## What shifted means
 
@@ -69,7 +75,9 @@ $$\mathbb T_X\;\simeq\;\mathbb L_X[n].$$
 
 The word "closed" asks for more than in the classical case. The derivative of the form only has to vanish up to a correction, the correction has to be compatible up to a further one, and so on. These corrections are part of the structure.
 
-Negative degrees come from redundant equations. Positive degrees come from symmetries. If a group $G$ acts on a space, the quotient stack $[M/G]$ remembers which elements of $G$ fix which points, and the directions of the Lie algebra $\g$ appear in degree $-1$ of the tangent complex. The extreme case is $BG$, the quotient of a point by $G$.
+Negative degrees come from redundant equations. Positive degrees come from symmetries. If a group $G$ acts on a space, the quotient stack $[M/G]$ records which elements of $G$ fix which points, and the directions of the Lie algebra $\g$ appear in degree $-1$ of the tangent complex. The extreme case is $BG$, the quotient of a point by $G$.
+
+The two kinds of degrees play opposite roles in the count of dimensions. A direction of degree $0$ adds one to the dimension. An equation removes one, and a one-parameter symmetry also removes one, since it identifies points along curves. This is why $BG$ has dimension $-\dim G$: a point has dimension $0$, and we have divided it by a group.
 
 | Space | Shift | Where the form comes from |
 |:--|:-:|:--|
@@ -78,7 +86,7 @@ Negative degrees come from redundant equations. Positive degrees come from symme
 | $[\g^*/G]$ | $1$ | the pairing of $\g$ with $\g^*$ |
 | $BG$, with $G$ reductive | $2$ | an invariant quadratic form on $\g$ |
 
-The last row can be checked at once. The tangent complex of $BG$ is $\g$ placed in degree $-1$, and its dual is $\g^*$ placed in degree $1$. Moving degree $1$ to degree $-1$ takes a shift by $2$. An equivalence between them is an isomorphism $\g\simeq\g^*$ compatible with $G$, and this is what a nondegenerate invariant quadratic form gives.
+The last row can be checked directly. The tangent complex of $BG$ is $\g$ placed in degree $-1$, and its dual is $\g^*$ placed in degree $1$. Moving degree $1$ to degree $-1$ takes a shift by $2$. An equivalence between them is an isomorphism $\g\simeq\g^*$ compatible with $G$, and this is what a nondegenerate invariant quadratic form gives.
 
 ## Intersecting lowers the degree
 
@@ -97,6 +105,8 @@ L_1 \arrow[r,"\text{Lagrangian}"'] & X
 
 The derived fibre product is the intersection in the derived sense, for maps that need not be inclusions. No hypothesis is made on how $L_1$ and $L_2$ meet. The reason for the drop is visible in the example of the line. On each Lagrangian the form of $X$ is zero, and for a reason that is part of the data. On the intersection there are two such reasons, and their difference is a form of degree one less.
 
+Let us see this drop with letters. Write $\omega$ for the form on $X$. On $L_1$ there is a chosen $h_1$ whose differential is $\omega$, and on $L_2$ there is a chosen $h_2$ with the same property. On the intersection both are available, and the differential of $h_1-h_2$ is $\omega-\omega=0$. So $h_1-h_2$ is a closed form. A differential raises the degree by one, hence $h_1$ and $h_2$ have degree $n-1$ when $\omega$ has degree $n$. This is the new symplectic form, and its degree is one less.
+
 ## Reduction by symmetries is an intersection
 
 The theorem explains a construction much older than itself. Let a group $G$ act on a symplectic manifold $M$. The conserved quantities of the symmetry, such as angular momentum for rotations, are collected in a map $\mu\colon M\to\g^*$ called the **moment map**. Fixing the value of the conserved quantities and identifying points related by the symmetry gives the reduced space $\mu^{-1}(0)/G$. When this quotient is smooth, a classical computation shows that it is symplectic.
@@ -105,6 +115,8 @@ The theorem explains a construction much older than itself. Let a group $G$ act 
 Let the circle act on $\mathbb C^2$ by $(z_1,z_2)\mapsto(e^{i\theta}z_1,e^{i\theta}z_2)$, with moment map
 $$\mu=\tfrac12\bigl(\lvert z_1\rvert^2+\lvert z_2\rvert^2-1\bigr).$$
 The set $\mu=0$ is the sphere $S^3$, of dimension three. Its quotient by the circle is the sphere $S^2$, of dimension two, and the reduced symplectic form is an area form on it. Each step removes one dimension: the equation $\mu=0$, then the circle.
+
+The quotient can be described by hand. Two points of $S^3$ are on the same circle exactly when they have the same ratio $z_1/z_2$, where the ratio is $\infty$ if $z_2=0$. Every complex number occurs, and so does $\infty$. The complex plane with one point at infinity is a sphere.
 :::
 
 ```tikz Reduction of $\mathbb C^2$ by the circle. One dimension disappears twice, so the result has even dimension again.
@@ -125,6 +137,8 @@ BG \arrow[r,"0"'] & {[\mathfrak g^*/G]}
 ```
 
 By the theorem, the fibre product is $0$-shifted symplectic. No smoothness is needed, provided that $\mu^{-1}(0)$ is the derived fibre. The dimensions agree with the example. The three corners $[M/G]$, $BG$ and $[\g^*/G]$ have dimensions $\dim M-\dim G$, $-\dim G$ and $0$, so the intersection has dimension $\dim M-2\dim G$.
+
+For $\mathbb C^2$ and the circle, $\dim M=4$ and $\dim G=1$. The formula gives $4-2=2$, the dimension of the sphere $S^2$.
 
 ::: plain
 A symmetry is used twice in reduction, once to fix the conserved quantities and once to identify points. Seen in the right space, these two operations are one intersection. The theorem on intersections then explains why the result is symplectic, and it still applies when the quotient has singularities.

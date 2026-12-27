@@ -17,7 +17,15 @@ Being compatible with degrees is a natural request, and this computation shows t
 
 <!--more-->
 
-## Degrees as shelves
+## The problem in simple words
+
+Many rings are sorted by degree, as polynomials are. An operation on such a ring respects the sorting if it sends an element that has a degree to an element that has a degree. The derivative does this, and so does the multiplication by a variable. One would like to add such operations and to compose them, and to stay in the same class.
+
+The computation above shows that this fails for sums. The reason is simple. One operation keeps the degree, the other lowers it, and the sum gives an element with two degrees. The paper asks for more at the beginning: each operation should send the elements of degree $n$ to elements of the same degree $n$. The operations that satisfy this can be added, multiplied by suitable scalars, and combined by commutators.
+
+The second part of the paper uses these operations as a test. If a ring that satisfies a condition called gr-primeness carries one operation with a special identity, the ring is commutative. We follow the proof of one of these theorems in detail, because it contains a step that does not exist for rings without degrees.
+
+## Degrees and homogeneous elements
 
 It helps to imagine the polynomials arranged on shelves, one for each degree. A polynomial is homogeneous when it lies on a single shelf.
 
@@ -38,13 +46,17 @@ The sum is homogeneous exactly when $a=0$ or $b=0$.
 
 In general, let $\Gamma$ be a group with identity element $e$. A ring $R$ is **graded** by $\Gamma$ if it is a direct sum of additive subgroups $R_\tau$, one for each $\tau\in\Gamma$, with $R_\tau R_\sigma\subseteq R_{\tau\sigma}$. The elements of the $R_\tau$ are the **homogeneous** elements, and they form the set $\mathcal H(R)$. For polynomials graded by total degree, $\Gamma=\Z$, the identity element $e$ is $0$, and $R_n$ is the space of homogeneous polynomials of degree $n$.
 
-## Derivatives and multiplications in one identity
+## Derivations and generalized derivations
 
 A **derivation** of a ring $R$ is an additive map $d$ with $d(xy)=d(x)y+xd(y)$. The two operations of the introduction are derivations. A **generalized derivation** is an additive map $F$ for which there is a derivation $d$ with
 $$F(xy)=F(x)\,y+x\,d(y)\qquad(x,y\in R).$$
 Derivations are the case $F=d$. Left multiplications $F(x)=ax$ are the case $d=0$. If $R$ has an identity, putting $x=1$ gives
 $$F(y)=F(1)\,y+d(y),$$
 so every generalized derivation is the sum of a multiplication and a derivation. The notion is useful because many arguments about derivations use only the displayed identity, and because such a sum appears as soon as one perturbs a derivation by a multiplication.
+
+To see that a sum of this kind always satisfies the identity, take $F(x)=ax+d(x)$ with a fixed element $a$. Then
+$$F(xy)=axy+d(x)\,y+x\,d(y)=\bigl(ax+d(x)\bigr)y+x\,d(y)=F(x)\,y+x\,d(y).$$
+On polynomials in $t$, for example, $F(f)=tf+f'$ is a generalized derivation, with $a=t$ and $d$ the derivative.
 
 These objects have been studied since Brešar (1991), and systematically since Hvala (1998). Lee and Shiue (2001) and others transferred results about derivations to them. In 2007 Ashraf, Ali and Ali proved a theorem of the following type. Take a prime ring (the noncommutative analogue of an integral domain, defined below) with a generalized derivation satisfying a certain identity on a nonzero ideal, for example that $F(xy)\pm xy$ always commutes with everything. Then the ring is commutative.
 
@@ -53,6 +65,8 @@ The graded line starts with Kanunnikov, who introduced homogeneous derivations i
 What was missing was a graded version of generalized derivations. The present paper introduces it, finds which part of it has a good algebraic structure, and proves graded forms of the commutativity theorems.
 
 ## Two ways to respect a grading
+
+In this section, we define the two classes of maps studied in the paper and compare them on polynomials.
 
 ::: definition Generalized homogeneous derivation
 Let $R$ be graded by a group $\Gamma$. An additive map $F\colon R\to R$ is a **generalized homogeneous derivation** if $F$ sends $\mathcal H(R)$ to itself and there is a homogeneous derivation $d$ with $F(xy)=F(x)y+xd(y)$ for all $x,y\in R$. The pair is written $(F,d)_h$.
@@ -91,7 +105,7 @@ The simplest example is the Euler operator $E=t_1\,\partial/\partial t_1+t_2\,\p
 Maps that all raise the degree by one could also be added without damage. But the commutator of two such maps raises the degree by two, so the class would not be closed under commutators. Degree-preserving maps are stable under both operations.
 
 ::: plain
-There are two ways for an operation to respect degrees. It can send every homogeneous element to some homogeneous element, or it can keep every homogeneous element in its own degree. The first is easier to satisfy, but it is lost when two operations are added. The second is stricter, and it survives addition, commutators and products of rings.
+There are two ways for an operation to respect degrees. It can send every homogeneous element to some homogeneous element, or it can keep every homogeneous element in its own degree. The first is easier to satisfy, but it is lost when two operations are added. The second is stricter, and it is preserved by addition, commutators and products of rings.
 :::
 
 The notions of the paper are related as follows.
@@ -107,7 +121,7 @@ The notions of the paper are related as follows.
 \end{tikzpicture}
 ```
 
-## A computation: operators that multiply each degree by a number
+## Operators that multiply each degree by a number
 
 Which gr-generalized derivations of $\mathbb C[t_1,t_2]$ act on each shelf by a number? Suppose that $F(f)=\lambda(n)f$ for every homogeneous $f$ of degree $n$, where $\lambda(0),\lambda(1),\lambda(2),\dots$ are complex numbers. Take nonzero homogeneous $x$ and $y$, of degrees $m$ and $n$. The identity $F(xy)=F(x)y+xd(y)$ becomes
 $$\lambda(m+n)\,xy=\lambda(m)\,xy+x\,d(y),$$
@@ -131,7 +145,7 @@ Conversely, each such $\lambda$ works, with $F=c\cdot\mathrm{id}+sE$ and $d=sE$.
 
 This splitting into a derivation and a multiplication is the content of Theorem 4.2 below, in a much more general setting.
 
-## What degree preservation gives
+## The structure of degree-preserving maps
 
 Write $\mathrm{pDer}^{gh}_\Gamma(R)$ for the set of gr-generalized derivations of $R$, and $\mathrm{pDer}^{h}_\Gamma(R)$ for the homogeneous derivations that preserve each degree. We write $Z(R)$ for the *centre* of $R$, the set of elements that commute with all others. The first result says that one can now add, multiply by suitable scalars, and take commutators.
 
@@ -140,7 +154,9 @@ The set $\mathrm{pDer}^{gh}_\Gamma(R)$ is a module over the commutative ring $Z(
 $$[(F_1,d_1)_h,(F_2,d_2)_h]=([F_1,F_2],[d_1,d_2])_h .$$
 :::
 
-Here $[F_1,F_2]=F_1F_2-F_2F_1$. A *Lie ring* is an abelian group with a bracket that satisfies the rules of a Lie algebra, except that no field of scalars is required. The scalars have to lie in $R_e$, because multiplication by an element of another degree would move the shelves. They have to be central, because $F(xy)=F(x)y+xd(y)$ must survive the multiplication.
+Here $[F_1,F_2]=F_1F_2-F_2F_1$. A *Lie ring* is an abelian group with a bracket that satisfies the rules of a Lie algebra, except that no field of scalars is required. The scalars have to lie in $R_e$, because multiplication by an element of another degree would move the shelves. They have to be central, because $F(xy)=F(x)y+xd(y)$ must still hold after the multiplication.
+
+The reason why the bracket stays in the set is short. If $F_1$ and $F_2$ send $R_\tau$ to itself, then so do $F_1F_2$ and $F_2F_1$, and so does their difference. It remains to check the product rule. When one expands $F_1F_2(xy)$, four terms appear, among them $F_2(x)\,d_1(y)$ and $F_1(x)\,d_2(y)$. The same two terms appear in $F_2F_1(xy)$, and they cancel in the difference. The remaining terms are $[F_1,F_2](x)\,y+x\,[d_1,d_2](y)$, as required.
 
 The two structures are not compatible in general, so this is not a Lie algebra over $Z(R)\cap R_e$. Take $k[t]$ over a field $k$ with the trivial grading, where everything has degree $e$, and let $D=d/dt$. The pairs $(\mathrm{id},0)$ and $(D,D)$ commute. After multiplying the first by $t$, the bracket is no longer zero, because $tD(f)-D(tf)=-f$.
 
@@ -153,6 +169,8 @@ where $C_\Gamma(R)$ consists of the gr-generalized derivations with associated d
 :::
 
 The decomposition is $F=d+(F-d)$. Gr-primeness makes the intersection zero. If $H$ is a derivation and also satisfies $H(xy)=H(x)y$, then $xH(y)=0$ for all $x,y$, which forces $H=0$. When $R$ has an identity, $C_\Gamma(R)$ consists of the left multiplications by elements of $R_e$, and the theorem is the graded form of the formula $F(y)=F(1)y+d(y)$. In the computation above, $sE$ is the first part and $c\cdot\mathrm{id}$ is the second.
+
+In the matrix ring $M_2(\mathbb C)$, with diagonal matrices in degree $0$ and antidiagonal ones in degree $1$, take two diagonal matrices $a$ and $b$ and put $F(x)=ax+[b,x]$. Multiplication by a diagonal matrix preserves both degrees, so $F$ is a gr-generalized derivation. Its derivation part is $x\mapsto[b,x]$ and its multiplication part is $x\mapsto ax$. The theorem says that there is no other way to separate $F$ into two such parts.
 
 Products of rings behave well too. Consider the triples $(R,F,d)$ with $(F,d)_h$ gr-generalized, all rings being graded by the same $\Gamma$. A morphism between two triples is a graded homomorphism $\phi$ with $\phi F=F'\phi$ and $\phi d=d'\phi$. Proposition 3.13 says that this category has finite products. The product ring carries the diagonal grading $R_\tau=\prod_i(R_i)_\tau$ and the coordinatewise maps.
 
@@ -202,6 +220,8 @@ Let $R$ be a gr-prime ring of characteristic different from $2$, and let $d_1$, 
 :::
 
 Characteristic $2$ has to be excluded. In $M_2(\mathbb F_2)$, graded by $\Z/2$ with diagonal and antidiagonal matrices, let $d(x)=[e_{12},x]$. This is a nonzero homogeneous derivation. Since $e_{12}^2=0$, we get $d(d(x))=-2e_{12}xe_{12}=0$. All values of $d\circ d$ are central, and the ring is not commutative.
+
+Over $\mathbb C$ the same ring behaves as the theorem predicts. For $d_1=d_2=[e_{11},\cdot\,]$ on $M_2(\mathbb C)$ we have $d(e_{12})=e_{12}$, hence $d(d(e_{12}))=e_{12}$, which is not central. So the hypothesis of the theorem is not satisfied, and it cannot be, since the ring is not commutative.
 
 The next theorems concern the identities of Ashraf, Ali and Ali. An ideal $\mathfrak a$ is *graded* if it contains the homogeneous components of its elements.
 
@@ -268,6 +288,8 @@ Then either all $c_x$ vanish on $S$, or $d$ vanishes on $S$.
 The proof uses the point $u+v$ of the figure. For homogeneous $z$ the alternative follows from gr-primeness. Suppose that it splits. Then there are homogeneous $u$ and $v$ in $S$ with $d(u)=0$ and $c_{x}(u)\neq0$ for some $x$, while $d(v)\neq0$ and all $c_x(v)=0$. The hypothesis holds for all elements of $S$, so we may apply it to $z=u+v$. It becomes
 $$c_x(u)\,R\,\mathfrak a\,d(v)=0,$$
 and gr-primeness gives $c_x(u)=0$ or $d(v)=0$, a contradiction. This is why the identities are assumed for all elements of the ideal, homogeneous or not.
+
+The idea is to test the hypothesis on an element that has two degrees. For $u$ alone the product is zero because $d(u)=0$, and for $v$ alone it is zero because $c_x(v)=0$. Neither test says anything new. For $u+v$ we have $c_x(u+v)=c_x(u)$ and $d(u+v)=d(v)$, and both are different from zero.
 
 For Theorem 4.8, the lemma applies with $S=\mathfrak a$ and $c_{(x,z_1)}(z)=[z,z_1]x$. Since $d\neq0$, it cannot vanish on $\mathfrak a$, so all the maps $c_{(x,z_1)}$ vanish. It follows that $\mathfrak a$ is commutative, and then $R$ is. In Theorem 4.9 the lemma is used twice, once for each derivation.
 

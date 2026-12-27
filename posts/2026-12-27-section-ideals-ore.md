@@ -16,11 +16,19 @@ The number $-3$ is the discriminant, and $3$ is the only prime modulo which $x^2
 
 The paper explained here does the same with two variables that do not commute. The relation is $tx-q\,xt=q-1$, where $q$ is a number different from $0$ and $1$. The substitution $s=t+x^{-1}$ would turn it into the simpler relation $sx=q\,xs$, but $x$ has no inverse in the algebra. Clear the denominator, and $w=xs=1+xt$ is allowed. When $q^\ell=1$, a power of $w$ commutes with everything, and it finds the points where the algebra degenerates.
 
-What does a forbidden substitution leave behind in general? The answer of the paper is an ideal, which it describes without any fraction. The paper decides when one element generates this ideal, and what the ideal knows about the algebra.
+What does a forbidden substitution leave behind in general? The answer of the paper is an ideal, which it describes without any fraction. The paper decides when one element generates this ideal, and which information on the algebra it contains.
 
 <!--more-->
 
-## The same story twice
+## The problem in simple words
+
+A change of variable can make a formula much simpler. Completing the square is an example that everyone has seen. Sometimes the new variable contains a fraction, and the ring in which we work does not contain this fraction. The change of variable is then not allowed.
+
+We may still multiply the new variable by the denominator. The result belongs to the ring, although it does not simplify the formula as much. The paper explains that it carries precise information. In the example of the integers, it finds the prime $3$. In the noncommutative example, it finds the points of a plane where the algebra changes its nature.
+
+The collection of all the elements obtained in this way is an ideal, called the section ideal. We define it, we ask how many generators it needs, and we then follow one family of algebras in which its generator has a second meaning. For $\ell=2$ all the computations are done with $2\times2$ matrices.
+
+## Two substitutions with a denominator
 
 ```tikz Read each column from top to bottom. In red-brown, the step that needs a division. In green, what remains of it when the denominator is cleared. On the right, $q$ is a primitive $\ell$-th root of unity with $\ell$ odd, $U=x^\ell$ and $V=t^\ell$.
 \begin{tikzpicture}[line width=.6pt,>={Stealth[length=5pt]},
@@ -50,7 +58,7 @@ The division is legitimate, since $f(qx)-f(x)$ has no constant term. One compute
 
 The dilation explains two relations that will be used all the time,
 $$wx=q\,xw,\qquad tw=q\,wt .$$
-They also follow from the defining relation, for instance
+The operator model makes them visible. If we multiply $f$ by $x$ and then dilate, the factor $x$ becomes $qx$. If we dilate first and multiply afterwards, it stays $x$. The two results differ by the factor $q$, which is the relation $wx=q\,xw$. They also follow from the defining relation, for instance
 $$wx=x+x(tx)=x+x(q\,xt+q-1)=q\,x(1+xt).$$
 An element like $w$, with $wA=Aw$, is called **normal**. It does not commute with the algebra, but its left multiples and its right multiples are the same.
 
@@ -81,9 +89,15 @@ $$\delta(a)\,\bigl(b-\sigma(b)\bigr)=\delta(b)\,\bigl(a-\sigma(a)\bigr).$$
 Suppose that $R$ is a domain and $\sigma\neq\mathrm{id}$. Then the fraction $u=\delta(a)/(a-\sigma(a))$ is the same for every $a$ with $\sigma(a)\neq a$. The single fraction $u$ determines $\delta$, by the formula $\delta=u(\mathrm{id}-\sigma)$. In the example,
 $$u=\frac{q-1}{x-qx}=-\frac1x .$$
 
-Now put $s=t-u$. Then $sr=\sigma(r)s$, and $\delta$ has disappeared. This is the forbidden substitution, forbidden exactly when $u$ is not in $R$.
+We can check the formula $\delta=u(\mathrm{id}-\sigma)$ on $x^2$. We have $x^2-\sigma(x^2)=(1-q^2)\,x^2$, and multiplying by $-1/x$ gives $(q^2-1)\,x$. This is the value of $\delta(x^2)$ found above.
+
+Now put $s=t-u$. Then
+$$sr=\sigma(r)\,t+\delta(r)-ur=\sigma(r)\,t-u\,\sigma(r)=\sigma(r)\,s,$$
+because $\delta(r)-ur=-u\,\sigma(r)$. The term $\delta$ has disappeared. This is the forbidden substitution, forbidden exactly when $u$ is not in $R$.
 
 ## The section ideal
+
+In this section, we define the ideal left by the forbidden substitution and compute it in the running example.
 
 Setting $s=0$ means replacing $t$ by $u$. This is compatible with the rule of the Ore extension: in the example, $t=-x^{-1}$ gives $tx-q\,xt=-1+q$, as required. So there is a ring homomorphism from $A$ to the fractions, and its kernel lives in $A$, with no denominator.
 
@@ -101,6 +115,10 @@ The section ideal $J_\delta$ is the kernel of the ring homomorphism $\varepsilon
 ```
 
 For the running example, $J_\delta$ consists of the expressions in $x$ and $t$ that vanish when $t=-x^{-1}$. It is $wA=Aw$, and $A/wA$ is $k[x,x^{-1}]$.
+
+Take for instance $x^2t^2-1$. Replacing $t$ by $-x^{-1}$ gives $x^2\cdot x^{-2}-1=0$, so this element is in $J_\delta$. It should therefore be written with $w$. Since $xwt=x(1+xt)t=xt+x^2t^2$, we find
+$$x^2t^2-1=xwt-xt-1=xwt-w ,$$
+and both terms contain $w$.
 
 The name comes from geometry. A function $u$ on a space assigns to each point $x$ a value $t=u(x)$, and its graph is a section of the projection $(x,t)\mapsto x$. When $u$ is a fraction, the section has poles. Over a domain, $A/J_\delta\cong R[u]$ is the coordinate ring of the closure of this graph.
 
@@ -122,6 +140,8 @@ Some algebras become simpler after a change of variable that divides by somethin
 :::
 
 ## How many generators?
+
+The goal of this section is to decide when the section ideal is generated by one element.
 
 To find elements of $J_\delta$, one clears denominators. Let $L_u$ be the set of $a\in R$ with $au\in R$, the **ideal of denominators** of $u$. Each $a\in L_u$ gives the element $a(t-u)=at-au$ of degree one in $J_\delta$. In the example $L_u=(x)$, and $a=x$ gives $xt+1=w$.
 
@@ -157,6 +177,8 @@ The quotient $A/J_\delta$ is $k[x]$, the ring of a line. Adding the fraction $u$
 Let $\operatorname{char}k\neq2$ and let $R=k[a,b,c]/(ac-b^2)$ be the quadric cone, with $\sigma(a)=q^2a$, $\sigma(b)=qb$, $\sigma(c)=c$ and $q^2\neq1$. The fraction $u=b/a=c/b$ defines $\delta=u(\mathrm{id}-\sigma)$, with
 $$\delta(a)=(1-q^2)\,b,\quad \delta(b)=(1-q)\,c,\quad \delta(c)=0 .$$
 Although $u$ is a fraction, $\delta$ takes values in $R$. The ideal of denominators is $L_u=(a,b)$, which defines a line on the cone. It is not principal, and its class generates $\mathrm{Cl}(R)\cong\Z/2$.
+
+The values are found from $\delta=u(\mathrm{id}-\sigma)$. For $a$ we get $\frac ba\,(a-q^2a)=(1-q^2)\,b$. For $b$ we get $\frac ba\,(b-qb)=(1-q)\,\frac{b^2}{a}$, and $b^2/a=c$ on the cone.
 :::
 
 The line $a=b=0$ cannot be cut out by one equation with multiplicity one. The equation $a=0$ is the natural attempt. On the cone it forces $b^2=0$, so it gives the line counted twice.
@@ -235,7 +257,7 @@ If $V\neq1$, both off-diagonal entries of $t$ are nonzero. Then $x$ and $t$ gene
 $$(x,t)=(1,-1)\quad\text{and}\quad(x,t)=(-1,1),$$
 and $w$ has become a nonzero matrix with $w^2=0$. In the fibre itself, $w$ is nonzero and generates an ideal of square zero, which is impossible in a matrix algebra. The degeneration takes place exactly where $H=1-UV$ vanishes.
 
-The point $U=V=0$ deserves a check, because neither $x$ nor $t$ is invertible there. The matrices
+The point $U=V=0$ is treated separately, because neither $x$ nor $t$ is invertible there. The matrices
 $$x=\begin{pmatrix}0&0\\1&0\end{pmatrix},\qquad t=\begin{pmatrix}0&-2\\0&0\end{pmatrix}$$
 satisfy $tx+xt=-2$ and $x^2=t^2=0$, and they generate all $2\times2$ matrices. Here $H=1$, so the fibre is again a matrix algebra. The presentation by $s=t-u$ does not see this point, since it needs $x$ to be invertible. The element $w$ does.
 
@@ -270,7 +292,7 @@ At a root of unity, the algebra is a family of small algebras, one for each poin
 
 ### The general family
 
-The paper treats several pairs of variables at once, over any base ring. Let $k$ be a field containing a primitive $\ell$-th root of unity $\zeta$, with $\ell\geq2$. Fix a commutative $k$-algebra $B$, elements $h_1,\dots,h_n\in B$ and a skew-symmetric integer matrix $C=(c_{ij})$. The algebra $A=A_B(\zeta)$ is generated over $B$ by pairs $x_i,t_i$ with
+The paper treats several pairs of variables together, over any base ring. Let $k$ be a field containing a primitive $\ell$-th root of unity $\zeta$, with $\ell\geq2$. Fix a commutative $k$-algebra $B$, elements $h_1,\dots,h_n\in B$ and a skew-symmetric integer matrix $C=(c_{ij})$. The algebra $A=A_B(\zeta)$ is generated over $B$ by pairs $x_i,t_i$ with
 $$t_ix_i-\zeta x_it_i=(\zeta-1)h_i,$$
 and, for $i\neq j$, the cross relations
 $$\begin{aligned}x_ix_j&=\zeta^{c_{ij}}x_jx_i,\\t_it_j&=\zeta^{c_{ij}}t_jt_i,\\x_it_j&=\zeta^{-c_{ij}}t_jx_i .\end{aligned}$$
@@ -295,6 +317,8 @@ Here $V(H)$ is the zero set of $H$, and $\operatorname{Tr}_{A/Z}(a)$ is the trac
 
 Part 3 is the phenomenon of the case $\ell=2$, for any number of pairs and any base: the central powers of the $w_i$ cut out the bad points. Part 5 with $n=1$ and $\ell=2$ gives the exponent $2$ found above. The hypothesis $h_i\neq0$ in part 4 matters. If $h_i=0$, then $H_i=\pm U_iV_i$ is a product, and the bad locus of the pair consists of two crossing lines. This is the case of [the quantum plane at a root of unity](centre-quantum-plane.html).
 
+Let us read the whole theorem for one pair with $h=1$ and $\ell=2$. Part 1 says that the centre is $k[U,V]$ with $U=x^2$ and $V=t^2$, that every element is a combination of $1,x,t,xt$ with central coefficients, and that $w^2=H$. Part 2 is empty, because there is only one pair. Part 3 says that the fibre is a $2\times2$ matrix algebra exactly where $H\neq0$. Part 4 says that, once division is allowed, the algebra is a quaternion algebra with $x^2=U$ and $w^2=H$. Part 5 gives $H^2$ up to a scalar. All this was found above by hand, except part 4.
+
 ## The bracket on the centre
 
 The parameter $q$ can also be moved. Let $q$ be an indeterminate and take two elements of the algebra that become central at $q=\zeta$. Their commutator is zero at $q=\zeta$, so it is divisible by $q-\zeta$. Dividing by $q-\zeta$ and then setting $q=\zeta$ gives a new central element. This operation is a **Poisson bracket** on $Z$, a Lie bracket $\{\cdot,\cdot\}$ that satisfies the Leibniz rule in each variable.
@@ -316,7 +340,9 @@ Assume that $B$ is a smooth integral $k$-algebra and that $h_1,\dots,h_n$ are un
 
 For one pair with $h=1$ the form is $\omega=\theta^{-1}\,d\log U\wedge d\log H$. Its residue along $H=0$ is $-\theta^{-1}\,d\log U$, and the Brauer residue is $U$ modulo $\ell$-th powers. The same function $U$ appears in both. The first residue records its logarithmic derivative, the second its class.
 
-Part 4 separates the algebra from its deformation. The exponents $c_{ij}$ enter the relations only through $\zeta^{c_{ij}}$, so the algebra does not distinguish $c_{ij}$ from $c_{ij}+\ell$. The bracket does, because it remembers how the algebra was deformed. Both invariants are images of one element of Milnor K-theory, a group generated by symbols $\{a,b\}$ of nonzero elements of $M$:
+The two residues contain different information. Take $\ell=2$. The functions $U$ and $U^3$ differ by the square $U^2$, so they have the same class modulo squares, while $d\log U^3=3\,d\log U$. The differential form sees the difference and the Brauer class does not. On the other hand, $U$ and $cU$ have the same logarithmic derivative when $c$ is a constant, although their classes are different if $c$ is not a square. This is the content of part 3.
+
+Part 4 separates the algebra from its deformation. The exponents $c_{ij}$ enter the relations only through $\zeta^{c_{ij}}$, so the algebra does not distinguish $c_{ij}$ from $c_{ij}+\ell$. The bracket does, because it depends on the deformation. Both invariants are images of one element of Milnor K-theory, a group generated by symbols $\{a,b\}$ of nonzero elements of $M$:
 $$\nu_C=\sum_i\{U_i,H_i\}+\sum_{i<j}c_{ij}\{H_i,H_j\}\in K_2^M(M).$$
 Here $\{a,b\}$ denotes a symbol and not a bracket. The element depends on the integers $c_{ij}$ themselves.
 
@@ -468,7 +494,7 @@ Theorem A turns a proof of non-simplicity into a computation. Given an Ore exten
 
 For algebras at roots of unity, Theorem B gives the generic Brauer class explicitly. Theorem D gives the dimension and the number of all simple modules when the cross parameters are powers of the same root of unity, including over points where several divisors meet. Theorem C separates what belongs to the algebra from what belongs to the chosen deformation of it.
 
-::: plain What to remember
+::: plain Summary
 A forbidden change of variable leaves an ideal in the algebra, and the paper describes this ideal from the inside. For quantized Weyl algebras the ideal is generated by one element per pair of variables, and at a root of unity the powers of these elements mark exactly the points where the algebra stops being a family of matrix algebras. The Poisson bracket on the centre degenerates at the same points, but its rank there does not tell which modules appear.
 :::
 

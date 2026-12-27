@@ -16,11 +16,19 @@ If $a=2/3$, every rate is a multiple of $1/3$, so the answer is no. If $a=\sqrt2
 
 This small question decides a geometric one. Fix a complex number $a$ different from $0$ and $-1$, and look at the points $(x,y,z,t)$ of $\mathbb C^4$ with $t\neq0$ and
 $$xy = z\,(z-t)\,\bigl(z-(1+a)t\bigr).$$
-Call this space $X_a$. For each value of $t$ it contains a smooth surface, and each surface contains two spheres whose complex areas are proportional to $t$ and to $at$. The surfaces are tied together by a bracket on functions, and one can ask whether the whole structure comes from a global object, in the way that a Lie algebra comes from a Lie group. For $a=1$ and for $a=i$ it does. For $a=\sqrt2$ it does not. The equation is polynomial in $a$, and nothing visible happens to it when $a$ moves. The paper explains this answer, places it in a general theory of families of quiver varieties, and shows what survives when the answer is no.
+Call this space $X_a$. For each value of $t$ it contains a smooth surface, and each surface contains two spheres whose complex areas are proportional to $t$ and to $at$. The surfaces are tied together by a bracket on functions, and one can ask whether the whole structure comes from a global object, in the way that a Lie algebra comes from a Lie group. For $a=1$ and for $a=i$ it does. For $a=\sqrt2$ it does not. The equation is polynomial in $a$, and nothing visible happens to it when $a$ moves. The paper explains this answer, places it in a general theory of families of quiver varieties, and describes what can still be constructed when the answer is no.
 
 <!--more-->
 
-## Discrete or dense
+## The problem in simple words
+
+We consider spaces that are cut into slices. Each slice is a symplectic manifold, where areas can be measured, and a bracket on functions holds the slices together. Such a space is called a Poisson manifold. A symplectic manifold can always be described by a smooth space of arrows between its points. For a family of slices, the arrows of the different slices may fail to fit together smoothly.
+
+The failure can be detected by a simple measurement. We take a sphere in one slice, move it to the neighbouring slices, and record how fast its area changes. We do this for all spheres and combine the speeds with whole-number coefficients. If the combinations stay away from zero, the space of arrows exists. If they can be as small as we like without being zero, it does not.
+
+The spaces of the paper are built from matrices placed on the arrows of a graph. For these spaces the speeds can be computed from the graph. The answer then depends only on whether certain numbers are rational. We first study groups of numbers, then Poisson manifolds, and then compute the case of the triangle in full before stating the general theorems.
+
+## Discrete and dense groups of numbers
 
 Write $\Z+a\Z$ for the set of the numbers $m+na$ with $m,n\in\Z$. It is a subgroup of $\mathbb C$. A subgroup is **discrete** if some disc around $0$ contains no other element of it. There are three cases.
 
@@ -56,6 +64,8 @@ So $\Z+a\Z$ is discrete exactly when $a$ is rational or nonreal. One of the main
 On the plane with coordinates $p,q$, classical mechanics uses the bracket $\{f,g\}=\partial_pf\,\partial_qg-\partial_qf\,\partial_pg$ of two functions. A **Poisson manifold** is a manifold whose functions carry a bracket with the same formal properties: it is antisymmetric, it satisfies the Jacobi identity, and $\{f,\cdot\,\}$ obeys the product rule. Each function $f$ thus gives a direction of motion $\{f,\cdot\,\}$ at every point.
 
 Following these motions from a given point, one may be unable to reach the whole manifold. The set of the points that can be reached is called a **symplectic leaf**. On a leaf, the bracket is nondegenerate and is equivalent to a *symplectic form*, a closed nondegenerate 2-form, which measures the areas of surfaces inside the leaf. A Poisson manifold is a union of symplectic leaves. A function that commutes with all the others for the bracket is a **Casimir function**, and it is constant on each leaf.
+
+A simpler picture is ordinary space with the bracket $\{x_1,x_2\}=x_3$, $\{x_2,x_3\}=x_1$, $\{x_3,x_1\}=x_2$. The function $x_1^2+x_2^2+x_3^2$ commutes with all the others, so each motion stays at a fixed distance from the origin. The leaves are the spheres centred at the origin, and the origin itself. The bracket gives the sphere of radius $r$ the total area $4\pi r$.
 
 ::: example The space of the opening
 On $X_a$ take the bracket for which $t$ is a Casimir function and
@@ -123,11 +133,15 @@ A symplectic manifold alone is therefore always integrable. For a family of them
 
 ## The obstruction: rates of change of areas
 
+In this section, we state the criterion that decides whether a Poisson manifold is integrable.
+
 When all leaves have the same dimension, the obstruction is made of the numbers of the opening. Take a sphere in a leaf and move it to nearby leaves. The derivative of its area is a linear function of the direction of motion. The derivatives obtained from all spheres in the leaf of a point $x$ form a group $\mathcal N_x$, called the **monodromy group** at $x$. Crainic and Fernandes defined monodromy groups for every Poisson manifold. They proved that a Poisson manifold is integrable if and only if its monodromy groups are *locally uniformly discrete*. This means that nonzero elements stay away from $0$, and that they do so uniformly near every point.
 
 For the two spheres, move along the line in the direction $(\kappa,-1)$. The first area changes at rate $-2\pi\kappa$ and the second at rate $2\pi$. The monodromy group is
 $$2\pi(\kappa\,\Z+\Z)\subset\R .$$
 It does not depend on the point. If $\kappa$ is rational it is discrete, and the Poisson manifold is integrable. If $\kappa$ is irrational it is dense, and the Poisson manifold is not integrable.
+
+The concentric spheres of ordinary space give a case with one sphere in each leaf. Away from the origin, the area $4\pi r$ grows at the constant rate $4\pi$ when $r$ increases. The combinations are the multiples of $4\pi$, and none of them is small except zero. This family is integrable.
 
 The word "uniformly" cannot be removed. On $S^2\times(-1,1)$, give the sphere at height $t$ the area $1+t^2$. The monodromy group at height $t$ is $2t\,\Z$. Each of these groups is discrete, but their generators shrink to zero as $t\to0$, so this manifold is not integrable.
 
@@ -170,6 +184,8 @@ To obtain a symplectic space, double the quiver. For every arrow $b\colon i\to j
 $$\mu_i=\sum_{h(b)=i} b\,b^*-\sum_{t(b)=i} b^*b ,$$
 where $h(b)$ and $t(b)$ are the head and tail of $b$. The **quiver variety** at a level $\lambda=(\lambda_i)$ is the set of the representations with $\mu_i=\lambda_i\,\mathrm{id}$ for all $i$, up to change of bases. A condition called stability, explained below, removes the representations that would make the quotient singular.
 
+A change of bases multiplies $b$ on both sides: $b$ becomes $g_jbg_i^{-1}$ and $b^*$ becomes $g_ib^*g_j^{-1}$. The product $bb^*$ becomes $g_j\,bb^*g_j^{-1}$. If $bb^*$ is a multiple of the identity, it does not change. This is why fixing $\mu_i$ to a multiple of the identity is compatible with dividing by the changes of bases.
+
 The smallest example has one arrow $b\colon1\to2$ and dimension one at both vertices. Then $b$ and $b^*$ are numbers, $\mu_2=bb^*$ and $\mu_1=-bb^*$. At the level $(-c,c)$ with $c\neq0$, the solutions of $bb^*=c$ are all equivalent, and the quiver variety is a point.
 
 ## The triangle, computed by hand
@@ -197,7 +213,7 @@ The space $X_a$ comes from the triangle with arrows $a_k\colon k\to k+1$, indice
 $$u_0=z,\qquad u_1=z-t,\qquad u_2=z-(1+a)t .$$
 The functions that do not depend on the bases are generated by $x=a_0a_1a_2$, $y=a_0^*a_1^*a_2^*$, $z$ and $t$. Multiplying the three $u_k$ gives $xy=z(z-t)(z-(1+a)t)$, the equation of $X_a$.
 
-**The bracket.** We have $\{a_k,a_k^*\}=1$, and the other brackets of coordinates vanish. Hence
+**The bracket.** We have $\{a_k,a_k^*\}=1$, and the other brackets of coordinates vanish. For $z=a_0a_0^*$ and $x=a_0a_1a_2$, only the letters $a_0^*$ and $a_0$ have a nonzero bracket, so $\{z,x\}=a_0\,\{a_0^*,a_0\}\,a_1a_2=-x$. The other brackets are computed in the same way, and we find
 $$\{z,x\}=-x,\qquad \{z,y\}=y,$$
 $$\{x,y\}=u_1u_2+u_0u_2+u_0u_1 .$$
 The last expression is the $z$-derivative of the cubic. The conditions $a\neq0,-1$ say that the three roots $0$, $t$, $(1+a)t$ are distinct. Then every representation at these levels is simple, which means that it has no smaller representation inside it, and stability plays no role.
@@ -331,6 +347,8 @@ When $N^0$ is a single orbit, its Poisson structure is symplectic, both conditio
 
 ## Central families
 
+In this section, we extend the computation made for the triangle to all families whose levels are scalars.
+
 Suppose that $N^0$ consists of scalar levels $(\lambda_i\,\mathrm{id})_i$, as for the triangle. We then speak of a **central family**. Assume $v_i>0$ for all $i$. The scalar levels form the vector space $\mathfrak L_v=\{\lambda\in\mathbb C^{Q_0}:\lambda\cdot v=0\}$, which contains the lattice $\Lambda=\mathfrak L_v\cap\Z^{Q_0}$. For a connected embedded complex submanifold $L\subset\mathfrak L_v$, write $\mathcal M_\theta(L)$ for the family over $L$, and $\mathcal M_{\theta,\lambda}$ for the quiver variety at level $\lambda$.
 
 To compute the rates of change of areas in general, we need a way to count how a sphere sits in a quiver variety. In the triangle there were two spheres, with periods $-2\pi i\lambda_1$ and $-2\pi i\lambda_2$. In general, each $m\in\Lambda$ gives a homomorphism $\prod_i\det(g_i)^{m_i}$ from $PG_v$ to $\mathbb C^\times$, hence a line bundle $\mathcal L_m$ on the quotient. A line bundle has an integer degree on each sphere, given by its Chern class $c_1$. Let $S_x$ be the leaf through $x$ and let $H_x\subset H_2(S_x;\Z)$ be the group of classes represented by spheres. The degrees give a homomorphism
@@ -347,6 +365,8 @@ The family is integrable if and only if $\Phi(H_x)|_{\vec L}$ is discrete in $\o
 
 Here *regular* means that all leaves have the same dimension, and the *conormal space* is the space of linear forms on the directions transverse to the leaf. In ordinary words, integrability is decided by a linear subspace $\vec L$ and by subgroups of a lattice. For a general Poisson manifold, discreteness at each point does not suffice, as $S^2\times(-1,1)$ shows. It suffices here because the levels form an affine space and the family is algebraic. Through finite coverings, the criterion also covers decorations by diagonalizable matrices whose eigenvalues vary in open subsets of affine spaces.
 
+For the triangle, the theorem is used as follows. The direction $\vec L$ is the line of the multiples of $(-(1+a),1,a)$. The two spheres give the forms $t\mapsto t$ and $t\mapsto at$ on this line. A combination with coefficients $m$ and $n$ gives $t\mapsto(m+na)\,t$. The set of these forms is discrete exactly when $\Z+a\Z$ is discrete, and this is the answer found by hand.
+
 ## Kleinian families
 
 The next theorem concerns the family that motivated the subject. Let $\Gamma\subset SL_2(\mathbb C)$ be a nontrivial finite subgroup. The quotient $\mathbb C^2/\Gamma$ has a singular point, called a Kleinian singularity. Its *minimal resolution* replaces the singular point by a tree of spheres. For $\Gamma=\Z/3$ the singularity is $xy=z^3$, which is the equation of $X_a$ with $t=0$.
@@ -361,6 +381,8 @@ In particular, let $\Gamma=\Z/3$, let $a\in\mathbb C\setminus\{0,-1\}$ and let $
 
 For $L=\mathfrak h$ the restriction does nothing and the lattice is discrete. The universal Poisson deformation of the minimal resolution of $\mathbb C^2/\Gamma$ is therefore integrable, while its restriction to a line may not be.
 
+For the triangle, $L=\mathfrak h$ means that $\lambda_1$ and $\lambda_2$ vary independently. A combination of the two spheres then gives the form $m\lambda_1+n\lambda_2$ in two variables. It is small only if $m$ and $n$ are both small, hence zero. When we impose $\lambda_2=a\lambda_1$, the two variables become proportional, and $m+na$ can be small although $m$ and $n$ are large.
+
 The $X_a$ form a smooth algebraic family. Yet the set of parameters with $X_a$ integrable is not constructible, which means that it cannot be described by finitely many polynomial equations and inequations in $a$. Such a description would give a finite set or the complement of a finite set. Here the set and its complement are both infinite.
 
 ## All decorations, and a fixed determinant
@@ -373,7 +395,7 @@ $$\widetilde{\mathcal N}_x=\Theta\bigl(\partial\,\pi_2(S_x,x)\bigr).$$
 Here $\partial\colon\pi_2(S_x,x)\to\pi_1(G_\xi)\subset\widetilde G_\xi$ is the boundary map at $z$ of the principal $G_\xi$-bundle $\mu^{-1}(\xi)^{\theta\text{-s}}\to\mu^{-1}(\xi)^{\theta\text{-s}}/G_\xi$, and $\Theta$ is the quotient map of $\widetilde G_\xi$ by its connected subgroup with Lie algebra $\mathfrak k_\xi$. If the connected subgroup of $G_\xi$ with Lie algebra $\mathfrak k_\xi$ is closed, then $\mathcal N_x$ is discrete.
 :::
 
-The map $\partial$ turns a sphere in a leaf into a loop in $G_\xi$, and $\Theta$ forgets the directions that the decoration constrains. The two extreme cases are easy to read. For a single orbit, $\mathfrak k_\xi=\g_\xi$ and there is no monodromy. For the decoration $\g_v^0$, which imposes nothing, $\mathfrak k_\xi=0$ and $\widetilde{\mathcal N}_x$ sits inside the discrete group $\pi_1(G_\xi)$. Trouble can only come from intermediate decorations, where the quotient by $\mathfrak k_\xi$ may fold a discrete group into a dense one.
+The map $\partial$ turns a sphere in a leaf into a loop in $G_\xi$, and $\Theta$ divides by the directions that the decoration constrains. The two extreme cases are easy to read. For a single orbit, $\mathfrak k_\xi=\g_\xi$ and there is no monodromy. For the decoration $\g_v^0$, which imposes nothing, $\mathfrak k_\xi=0$ and $\widetilde{\mathcal N}_x$ sits inside the discrete group $\pi_1(G_\xi)$. Trouble can only come from intermediate decorations, where the quotient by $\mathfrak k_\xi$ may fold a discrete group into a dense one.
 
 Here is a case where it does. Take the quiver of type $D_4$ with arrows $a_k\colon k\to\star$, dimension two at the centre and one at the outer vertices. Leave the outer vertices free, and require $\det\mu_\star=c$ at the centre, for a fixed $c\neq0$.
 
@@ -494,10 +516,10 @@ $$H^k(\mathfrak{pg}_v\ltimes Z^\circ)\cong C^\infty(\mathcal M_\theta(v,N))\otim
 In particular $H^1=0$ if and only if $\lvert\operatorname{supp}v\rvert=1$, and $H^2=0$ if and only if $\lvert\operatorname{supp}v\rvert\leq2$, where $\operatorname{supp}v$ is the set of vertices with $v_i>0$. Let $T$ be the centre of $PG_v$. For every $v$, the underlying real Poisson manifold of $\mathcal M_\theta(v,N)$ is the reduced space of a regular 0-shifted Poisson structure on the action groupoid $(PG_v/T)\ltimes(Z^\circ/T)$, whose Lie algebroid has vanishing $H^1$ and $H^2$. The associated quantization is a star product on $C^\infty(\mathcal M_\theta(v,N))[[\epsilon]]$ quantizing the underlying real Poisson structure.
 :::
 
-For the triangle, $\operatorname{supp}v$ has three elements, so neither group vanishes in the first presentation. The unwanted cohomology comes from the homomorphisms from the gauge group to $\mathbb C^\times$, which are nontrivial on its centre. Dividing by the centre first removes them. What is left is a product of groups $PGL_{v_i}(\mathbb C)$, whose real cohomology vanishes in degrees one and two by Whitehead's lemmas. The reduced Poisson manifold is unchanged. Integrability is not a hypothesis of Theorem F, so $X_{\sqrt2}$ also has a star product of this kind.
+For the triangle, $\operatorname{supp}v$ has three elements, so neither group vanishes in the first presentation. The unwanted cohomology comes from the homomorphisms from the gauge group to $\mathbb C^\times$, which are nontrivial on its centre. Dividing by the centre first removes them. The quotient is a product of groups $PGL_{v_i}(\mathbb C)$, whose real cohomology vanishes in degrees one and two by Whitehead's lemmas. The reduced Poisson manifold is unchanged. Integrability is not a hypothesis of Theorem F, so $X_{\sqrt2}$ also has a star product of this kind.
 
 ::: plain What the paper shows
-Quiver varieties are spaces built from matrices placed on a graph, and they depend on numbers called levels. When the levels vary, the varieties form a family. The paper computes when such a family can be described by one global space of arrows. When the levels fill a line, a plane or a similar flat space, the answer depends on whether certain combinations with whole-number coefficients stay away from zero, so it can change when a slope changes from a rational to an irrational number. When the answer is no, two things survive: a slightly larger quotient with controlled leaves, and a noncommutative deformation of the functions on the family.
+Quiver varieties are spaces built from matrices placed on a graph, and they depend on numbers called levels. When the levels vary, the varieties form a family. The paper computes when such a family can be described by one global space of arrows. When the levels fill a line, a plane or a similar flat space, the answer depends on whether certain combinations with whole-number coefficients stay away from zero, so it can change when a slope changes from a rational to an irrational number. When the answer is no, two constructions remain possible: a slightly larger quotient with controlled leaves, and a noncommutative deformation of the functions on the family.
 :::
 
 ## How the results fit together

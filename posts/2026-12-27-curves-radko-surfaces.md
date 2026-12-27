@@ -19,6 +19,14 @@ The answer depends on what one calls the same algebra. If any algebraic equivale
 
 <!--more-->
 
+## The problem in simple words
+
+A surface can carry a rule that measures small areas with a weight, and the weight may vanish along some circles. On the globe we take the height as weight, and the circle is the equator. We draw a curve on the surface and ask how it meets the zeros of the weight. It can cross them, or it can touch them without crossing.
+
+Two objects are attached to the curve. The first is an algebra, obtained by expanding the weight in powers of the distance to the curve. The second is a space of arrows between the points of the curve. The aim of the paper is to compute both objects and to say which of them sees the difference between crossing and touching.
+
+We follow two circles through the whole post, one that crosses the equator twice and one that touches it once. All the general statements can be tested on them.
+
 ```applet Move the circle. It touches the equator exactly when its angular radius equals the latitude of its centre.
 sphere
 ```
@@ -31,6 +39,8 @@ For $L<\rho$ this function has two simple zeros and the circle crosses the equat
 
 Two circles will accompany us. The first one is a meridian $N$, that is, a great circle through the poles. The second one is the circle $N'$ with $L=\rho=\pi/4$. Along them,
 $$z|_N=\cos\varphi,\qquad z|_{N'}=\tfrac12\,(1+\cos\varphi).$$
+
+The circle $N'$ has its centre at latitude $45$ degrees and its radius is also $45$ degrees. Its highest point is therefore the north pole, where $z=1$, and its lowest point is on the equator, where $z=0$. The formula gives these two values at $\varphi=0$ and $\varphi=\pi$.
 
 ```tikz The meridian $N$ (green), the tangent circle $N'$ (red) and the equator $D$ (orange). On the right, the height along each circle. The green graph crosses zero twice, the red one touches zero once.
 \begin{tikzpicture}[line cap=round,line width=.7pt]
@@ -95,6 +105,8 @@ and is called a **Poisson bivector**. The operation $\{\cdot,\cdot\}$ is its Poi
 \end{tikzpicture}
 ```
 
+For the two coordinates themselves, $\{z,\theta\}=z$. At height $\tfrac12$ the value is $\tfrac12$, on the equator it is $0$, and in the southern hemisphere it is negative.
+
 The set where the bivector vanishes is its **degeneracy locus** $D$, here the equator. Where the bivector does not vanish, it can be inverted into an area form, and the surface is called symplectic there. On the sphere this inverse is an area with density $1/\lvert z\rvert$, which blows up at the equator.
 
 The paper works with every surface of this kind. A **Radko surface** is a compact oriented surface $\Sigma$ with a Poisson bivector $\sigma$ that vanishes transversely along a nonempty union of circles $D$. "Transversely" means that the weight has a nonzero derivative at each of its zeros. Near a component $D_j$ of $D$ there are coordinates $(t,r)$, with $t\in\R/\ell_j\Z$, in which
@@ -146,6 +158,8 @@ The contact multiplicity $m_p$ is defined as on the sphere, with $r$ in place of
 
 ## The algebra of a curve
 
+In this section, we attach to each component of the curve an algebra with brackets, and we compute these brackets.
+
 Let $N_c$ be a component of the curve. To expand $\sigma$ near $N_c$, we need coordinates $(x,y)$ in which $x$ runs along $N_c$ and $y$ measures the distance to it, so that $N_c=\{y=0\}$. The lines $x=\text{constant}$ leave the curve in a transverse direction. Such a choice of normal lines and of a coordinate on them is what a **tubular neighbourhood** $\psi$ provides, up to the choice of $x$ and of a unit of length $e$ on the normal lines. By definition, two tubular neighbourhoods agree along the curve to first order, up to the slope of the normal lines. They may differ by this slope and by terms of order $y^2$. In these coordinates, we expand the weight in powers of $y$:
 $$\sigma=\Big(\sum_{k\ge0}\upsilon_k(x)\,y^k\Big)\,\partial_x\wedge\partial_y .$$
 
@@ -158,12 +172,14 @@ $$\lambda_n(f,g_1e,\dots,g_{n-1}e)=(n-1)!\;\upsilon_{n-1}\,f'\,g_1\cdots g_{n-1}
 
 The brackets are the Taylor coefficients of the weight in the normal direction, one by one. The first two are $\lambda_1(f)=\upsilon_0f'e$ and $\lambda_2(f,ge)=\upsilon_1f'g\,e$. The coefficient $\upsilon_0$ is the weight on the curve itself. Changing the coordinates or the neighbourhood multiplies it by a function without zeros. So it vanishes exactly at the contacts, to order $m_p$, whatever the choices. The other coefficients depend on the neighbourhood, as the simplest example shows.
 
+For instance, let the weight be $x^2+y$, so that $\upsilon_0=x^2$, $\upsilon_1=1$ and all other coefficients are zero. Then $\lambda_1(f)=x^2f'e$ and $\lambda_2(f,ge)=f'g\,e$, and there is no bracket with three or more arguments. If the weight were $x^2+y+5y^2$, there would be one more bracket, $\lambda_3(f,ge,he)=10\,f'gh\,e$, where $10=2!\cdot5$.
+
 ::: example A circle of latitude
 Let $N=\{z=z_0\}$ with $0<\lvert z_0\rvert<1$. With $x=\theta$ and $y=z-z_0$,
 $$\sigma=-(z_0+y)\,\partial_x\wedge\partial_y .$$
 Here $\upsilon_1=-1$, and the bracket $\lambda_2$ is not zero. Now replace $y$ by $\tilde y=z_0\log(1+y/z_0)$. It agrees with $y$ to first order along $N$, and
 $$\sigma=-z_0\,\partial_x\wedge\partial_{\tilde y}.$$
-The weight no longer depends on the normal coordinate, and all brackets beyond the differential vanish. The bracket $\lambda_2$ came from the first choice of coordinate.
+To see this, differentiate the new coordinate: $\frac{d\tilde y}{dy}=\frac{z_0}{z_0+y}$, so $\partial_y=\frac{z_0}{z_0+y}\,\partial_{\tilde y}$, and the factor $z_0+y$ cancels. The weight no longer depends on the normal coordinate, and all brackets beyond the differential vanish. The bracket $\lambda_2$ came from the first choice of coordinate.
 :::
 
 The logarithm breaks down as $z_0\to0$, when the circle reaches the equator. This suggests that something in $\lambda_2$ becomes intrinsic at $D$.
@@ -179,6 +195,8 @@ In both cases the functions $1,\cos\varphi,\sin\varphi$ represent a basis of the
 $$\dim H^1(\mathfrak a_c,\lambda_1)=1+\sum_p m_p .$$
 
 ## Straightening a curve
+
+The goal of this section is to decide when the higher brackets can be removed by a change of coordinates near the curve.
 
 We say that a tubular neighbourhood **straightens** the curve if all brackets $\lambda_n$ with $n\ge2$ vanish. By Proposition 6.1 this means that $\upsilon_k=0$ for all $k\ge1$, so the expansion of the weight does not involve $y$. Let us try this near a contact, on two models.
 
@@ -252,9 +270,9 @@ The Taylor coefficients of $\log F$ are its components with $1,2,3,\dots$ argume
 
 The square explains why the logarithm appears. A change of neighbourhood $\varphi$ is the flow at time $1$ of a formal vector field of weight at least $1$, which means that it vanishes on $N$ and acts trivially on $\nu_N$ to first order. For vector fields the correspondence $\mathcal D$ is linear, it is injective, and its image consists precisely of the coderivations whose coefficients are multiderivations (Lemma 2.6). Taking exponentials gives the isomorphisms, and taking the logarithm goes back. The logarithm cannot be dropped from the statement. The paper gives an induced isomorphism in $\R^4$ whose third coefficient $F_3$ is not a multiderivation (Remark 2.14).
 
-## What the algebra remembers, what the geometry remembers
+## Algebraic and geometric equivalence of the two circles
 
-We can now compare the two circles. The next theorem says how much of the contacts survives under each notion of equivalence.
+We can now compare the two circles. The next theorem says which information on the contacts is preserved by each notion of equivalence.
 
 ::: theorem Theorem D
 Let $N_c\not\subset D$ be a component of an admissible curve in a Radko surface, and let $\psi$ be a tubular neighbourhood of $N_c$.
@@ -270,6 +288,8 @@ In part 1, isomorphisms are purely algebraic: no continuity, locality or compati
 **Why part 2 holds.** A change of neighbourhood involves at lowest order two free functions on $N_c$. The function $\kappa$ tilts the normal lines, and $\rho$ rescales them to second order. By Lemma 6.3, the coefficient $\upsilon_1$ becomes
 $$\tilde\upsilon_1=\upsilon_1+\kappa\,\upsilon_0'-(\kappa'+2\rho)\,\upsilon_0 .$$
 Away from $D$, $\upsilon_0\neq0$ and $\rho$ can be used to cancel $\upsilon_1$, as the logarithm did for the circle of latitude. At a transverse contact, $\upsilon_0=0$ but $\upsilon_0'\neq0$, and $\kappa$ does the work. At a tangential contact both vanish, so $\tilde\upsilon_1(p)=\upsilon_1(p)$. A local computation identifies this value with the modular vector field, which has no zero on $D$. When every contact is transverse, the same method applies to $\upsilon_2,\upsilon_3,\dots$ in turn.
+
+We can try the formula on the two models of the previous section. For the transverse contact, $\upsilon_0=x$ and $\upsilon_1=1$. With $\kappa=-1$ and $\rho=0$ we get $\tilde\upsilon_1=1-1=0$. This is the tilt $X=x+y$ found above. For the tangential contact, $\upsilon_0=x^2$ and $\upsilon_1=1$. At $x=0$ both $\upsilon_0$ and $\upsilon_0'=2x$ vanish, so $\tilde\upsilon_1(0)=1$ for every choice of $\kappa$ and $\rho$.
 
 For $N_c=D_j$ the differential vanishes, $\lambda_2(f,v)=X_{\mathrm{vol}}(f)\,v$ for every neighbourhood, and no $L_\infty$-isomorphism removes the binary bracket. Yet all these algebras are $L_\infty$-isomorphic to each other, whatever the modular period (Proposition 6.16).
 
@@ -318,13 +338,15 @@ Now keep only the arrows that join points of a curve. What happens when both end
 \end{tikzpicture}
 ```
 
+In the second case, the ratio of the heights comes from one line of computation. The target has longitude $\theta+b\theta^2=\theta(1+b\theta)$, and since it is on the curve, its height is the square of this number, $\theta^2(1+b\theta)^2$. Dividing by the height $\theta^2$ of the source gives $(1+b\theta)^2$.
+
 This is the general behaviour. In the statement, $TN^\circ$ is the conormal bundle of $N$, which is the infinitesimal form of the groupoid we are looking for. A subgroupoid is Lagrangian if it has half the dimension of $\mathcal G_\Sigma$ and the symplectic form of $\mathcal G_\Sigma$ vanishes on it.
 
 ::: theorem Theorem B
 Let $N$ be an admissible curve in a Radko surface. Then $TN^\circ$ integrates to an embedded Lagrangian subgroupoid $\mathcal L\rightrightarrows N$ of $\mathcal G_\Sigma$, whose isotropy group at $p\in N\cap D$ is the translation subgroup if $N$ is tangent to $D$ at $p$, and a dilation subgroup otherwise.
 :::
 
-The isotropy group at $p$ is the group of loops at $p$. So the groupoid distinguishes crossing from touching by the type of the group that closes it up at the contact. Away from $D$, an arrow of $\mathcal L$ is just a pair of points in the same component of $N\setminus D$. The word "embedded" is the part that requires work. The paper describes the arrows near an arbitrary contact by smooth divided differences (Lemmas 4.6 and 4.8), and then checks that the local pieces glue to an embedded surface. Care is needed when the two sides of a tangential contact belong to the same arc, as for $N'$, because then $\mathcal L$ also contains arrows joining them.
+The isotropy group at $p$ is the group of loops at $p$. So the groupoid distinguishes crossing from touching by the type of the group that closes it up at the contact. Away from $D$, an arrow of $\mathcal L$ is a pair of points in the same component of $N\setminus D$. The word "embedded" is the part that requires work. The paper describes the arrows near an arbitrary contact by smooth divided differences (Lemmas 4.6 and 4.8), and then checks that the local pieces glue to an embedded surface. Care is needed when the two sides of a tangential contact belong to the same arc, as for $N'$, because then $\mathcal L$ also contains arrows joining them.
 
 ## Intersecting two curves
 
@@ -370,6 +392,8 @@ Let us compute three examples near a loop, with the coordinates $(a,b,\theta,z)$
 \end{scope}
 \end{tikzpicture}
 ```
+
+In the first example, the failure can be located. The linearized equations at a solution with $\theta=z=0$ are $d\theta=0$ and $b\,dz=0$. If $b\neq0$, they leave two free directions, $da$ and $db$, and the solutions form a surface, as predicted. If $b=0$, the second equation is empty and three directions are left. The solutions still have dimension two there. The prediction is wrong exactly on the curve where the two surfaces cross.
 
 The general criterion follows the same pattern.
 

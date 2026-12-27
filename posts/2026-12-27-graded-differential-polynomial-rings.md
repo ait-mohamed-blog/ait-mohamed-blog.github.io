@@ -20,7 +20,15 @@ The paper answers the first question completely for derivations that send each p
 
 <!--more-->
 
-## Operators on a ladder
+## The problem in simple words
+
+Polynomials are sorted by their degree. The degree is useful because it behaves well: when we multiply two terms, the degrees add up. In algebra one sorts the elements of a ring in the same way, but the degrees are taken in a group. The degrees $0,1,2,\dots$ are replaced by the elements of the group, and addition by the group law. Such a sorting is called a grading.
+
+We start with a graded ring $R$ and a derivation $\delta$ on it, that is, a map that satisfies the product rule of the derivative. From these we build a larger ring, whose elements are polynomials in a new variable $t$. The variable acts as the derivation: moving $t$ past a coefficient $x$ adds the term $\delta(x)$.
+
+There are two questions. Does $t$ have a degree, so that the larger ring is also graded? If so, how can we recognize that this ring is simple, or prime, by looking only at $R$ and $\delta$? We first treat the operator $d/dx$, where everything can be computed. Then we see on two small examples what can go wrong, and this leads to the conditions of the theorems.
+
+## The operators $x$ and $d/dx$
 
 The powers $1,x,x^2,\dots$ form a ladder. The operator $x$ climbs one step, and $t=d/dx$ goes down one step and multiplies by the exponent.
 
@@ -38,11 +46,15 @@ The powers $1,x,x^2,\dots$ form a ladder. The operator $x$ climbs one step, and 
 
 A product of operators climbs and goes down, and only the total matters for the degree. The operator $x^at^i$ sends $x^n$ to a multiple of $x^{n+a-i}$, so its degree is $a-i$. If we draw the operators $x^at^i$ as points of a grid, all those of the same degree lie on a diagonal.
 
+For example, $x^3t^2$ sends $x^5$ to $5\cdot4\,x^3$ after two derivatives, and then to $20\,x^6$. It has climbed one step in total, and its degree is $3-2=1$.
+
 A product must stay on its diagonal, even though it is not a single monomial. Let us compute $t^2x^2$, which has degree $0$. Apply the rule $tx=xt+1$, or differentiate $x^2f$ twice:
 $$(x^2f)''=x^2f''+4xf'+2f .$$
 Hence
 $$t^2x^2=x^2t^2+4\,xt+2 .$$
 The three monomials $x^2t^2$, $xt$ and $1$ all have degree $0$.
+
+We can check the formula on a power $x^n$. The left side multiplies by $x^2$ and differentiates twice, which gives $(n+2)(n+1)\,x^n$. On the right side, $x^2t^2$ gives $n(n-1)\,x^n$, the term $4xt$ gives $4n\,x^n$, and the last term gives $2x^n$. The sum of the coefficients is $n^2-n+4n+2=n^2+3n+2=(n+2)(n+1)$.
 
 ```tikz The monomials $x^at^i$. Each diagonal carries one degree $a-i$, written at its end. The product $t^2x^2$ spreads over three points of the diagonal of degree $0$, with coefficients $1$, $4$ and $2$.
 \begin{tikzpicture}[line width=.6pt,>=Stealth]
@@ -68,13 +80,17 @@ Moving a power of $t$ across a coefficient produces a binomial formula,
 $$t^n x=\sum_{k=0}^n\binom nk\,\delta^k(x)\,t^{n-k}.$$
 For $\delta=0$ this is the ordinary polynomial ring $R[t]$. For $R=k[x]$ and $\delta=d/dx$ it is the Weyl algebra.
 
+For $n=2$ the binomial formula reads $t^2x=x\,t^2+2\,\delta(x)\,t+\delta^2(x)$. It is obtained by applying the rule twice:
+$$\begin{aligned}t\,(tx)&=t\,(xt+\delta(x))=(tx)\,t+t\,\delta(x)\\&=x\,t^2+\delta(x)\,t+\delta(x)\,t+\delta^2(x).\end{aligned}$$
+Each $t$ either passes the coefficient or differentiates it, and the binomial coefficient counts the ways to choose.
+
 Ore introduced these rings in 1933. Their ideal theory was worked out much later. In his 1975 thesis, Jordan showed that in characteristic zero $R[t;\delta]$ is simple, meaning that it has no two-sided ideal except $0$ and itself, if and only if two conditions hold. The ring $R$ has no nontrivial $\delta$-stable ideal, and $\delta$ is not inner, that is, not of the form $x\mapsto rx-xr$ for an element $r$ of $R$. In an article of the same year he proved that $R[t;\delta]$ is prime if and only if $R$ is $\delta$-prime. A ring is prime if the product of two nonzero ideals is never zero, and $\delta$-prime if this holds for $\delta$-stable ideals. Cauchon studied chain conditions in the Paris algebra seminar of 1977–78, and Lam and Leroy studied principal one-sided ideals in 2000. Öinert, Richter and Silvestrov gave in 2013 a simplicity criterion valid in every characteristic, in which the centre of the ring replaces the condition on $\delta$.
 
 Gradings on polynomial rings have a history of their own. Chadeyras (1970) and Krasner (1980) considered compatibility questions in settings more general than gradings by groups. On the side of derivations, Kanunnikov introduced homogeneous derivations of graded rings in 2018. They are the subject of two other posts, one on [commutativity theorems](homogeneous-derivations.html) and one on their [generalized version](generalized-homogeneous-derivations.html).
 
 The Weyl algebra suggests that these two histories should meet. It is a differential polynomial ring, it is graded, and its grading comes from that of $k[x]$. What was missing was a systematic study of $R[t;\delta]$ as a ring graded by an arbitrary group. The paper provides it. It determines when the grading exists, and then proves graded versions of the theorems on simplicity, primality and chain conditions.
 
-## Two ways to fail
+## Two obstructions
 
 Let $\Gamma$ be a group, written multiplicatively, with identity $e$. A ring $R$ is **$\Gamma$-graded** if it is a direct sum $R=\bigoplus_{\tau\in\Gamma}R_\tau$ with $R_\sigma R_\tau\subseteq R_{\sigma\tau}$. The elements of $R_\tau$ are homogeneous of degree $\tau$. The **support** $\Gamma_R$ is the set of the degrees that occur, that is, of those $\tau$ with $R_\tau\neq0$. For $k[x]$ with $\deg x=1$, the group is $\Z$ and the support is $\{0,1,2,\dots\}$.
 
@@ -130,7 +146,7 @@ This already matters for $\delta=0$. In the group algebra $kS_3$, each element $
 
 ## The degree of the variable
 
-We now fix what we want, and then state when it exists.
+The goal of this section is to determine when $t$ has a degree. We first say which gradings we accept.
 
 ::: definition Good grading
 A $\Gamma$-grading on $R[t;\delta]$ is *good* if $t$ is homogeneous, the inclusion $R\hookrightarrow R[t;\delta]$ is a graded homomorphism, and the relation $tx=xt+\delta(x)$ is homogeneous for homogeneous $x$.
@@ -147,6 +163,8 @@ and it is the only $\Gamma$-grading for which the inclusion of $R$ is graded and
 :::
 
 The formula says that $xt^i$ has degree $\tau$ when $x$ has degree $\tau\gamma^{-i}$. For the Weyl algebra, $\gamma^{-i}$ is $+i$ in additive notation, and the component of degree $0$ is spanned by the monomials $x^it^i$. This is the green diagonal of the picture. The centralizer enters when one multiplies two terms, because a power of $\gamma$ has to cross the degree of the second coefficient.
+
+It is useful to see where the two conditions are used. Take $x$ of degree $\tau$. The term $tx$ should have degree $\gamma\tau$. On the other side of the rule, $xt$ has degree $\tau\gamma$ and $\delta(x)$ has degree $\tau\gamma$ because $\delta$ is a $\gamma$-derivation. So all three terms have the same degree as soon as $\gamma\tau=\tau\gamma$. The first condition compares $tx$ and $xt$, and the second one compares $xt$ and $\delta(x)$.
 
 Neither condition follows from the other. The triangular matrices have no common shift, although $\Z/2$ is commutative. The group algebra $kS_3$ has the shift $\eta$, since $\delta=0$ admits every shift, but $\eta$ does not commute with $\sigma$. The paper also gives an example of this second kind with $\delta\neq0$ (Example 2.4).
 
@@ -178,15 +196,23 @@ R \arrow[r,hook]\arrow[dr,"\phi"'] & R[t;\delta]\arrow[d,dashed,leaf,"\hat\phi"]
 \end{tikzcd}
 ```
 
-For the second consequence, the element $t-r$ is again homogeneous of degree $\gamma$, and its commutator with $x$ is $\delta(x)-\delta_r(x)$. This explains why the relevant notion of "inner" remembers the degree. We call $\delta$ **$\gamma$-inner** if $\delta=\delta_r$ with $r\in R_\gamma$, and **$\gamma$-outer** otherwise. When $\delta=\delta_r$ is $\gamma$-inner, the universal property gives a graded evaluation map $R[t;\delta]\to R$ with $t\mapsto r$. Its kernel contains $t-r$ and does not contain $1$, so it is a proper nonzero graded ideal.
+For the second consequence, the element $t-r$ is again homogeneous of degree $\gamma$, and its commutator with $x$ is $\delta(x)-\delta_r(x)$. This explains why the relevant notion of "inner" takes the degree into account. We call $\delta$ **$\gamma$-inner** if $\delta=\delta_r$ with $r\in R_\gamma$, and **$\gamma$-outer** otherwise. When $\delta=\delta_r$ is $\gamma$-inner, the universal property gives a graded evaluation map $R[t;\delta]\to R$ with $t\mapsto r$. Its kernel contains $t-r$ and does not contain $1$, so it is a proper nonzero graded ideal.
 
-## Which ideals survive? A computation in the Weyl algebra
+For instance, let $R=M_2(k)$ be the ring of $2\times2$ matrices, graded by $\mathbb Z$ with $e_{12}$ in degree $1$, $e_{21}$ in degree $-1$ and the diagonal matrices in degree $0$. Let $\delta(x)=e_{12}x-xe_{12}$. In $R[t;\delta]$ the element $s=t-e_{12}$ satisfies
+$$sx-xs=\delta(x)-(e_{12}x-xe_{12})=0 .$$
+So $s$ commutes with all matrices, and $R[t;\delta]$ is the ordinary polynomial ring $M_2(k)[s]$. The multiples of $s$ form a proper graded ideal, although $M_2(k)$ has no ideal except $0$ and itself.
+
+## Graded ideals of the Weyl algebra
+
+In this section, we explain the simplicity criterion. We start with a computation in the Weyl algebra, where the general argument is already present.
 
 An ideal of a graded ring is **graded** if it contains the homogeneous components of each of its elements. Let us look for a graded two-sided ideal $\mathfrak a$ of the Weyl algebra, with $k$ of characteristic zero, that contains the element $f=xt+3$ of degree $0$. Since $\mathfrak a$ is two-sided, it also contains the commutators of $f$ with $t$ and $x$. The relation $tx-xt=1$ gives
 $$tf-ft=(tx-xt)\,t=t .$$
 So $t\in\mathfrak a$. One more commutator gives $tx-xt=1\in\mathfrak a$, and $\mathfrak a$ is the whole ring.
 
 Two things happened. The first commutator replaced the leading coefficient of $f$, which was $x$, by its derivative $1$. The second one lowered the power of $t$. This is the general mechanism. In a ring $R[t;\delta]$, the descent to $1$ can fail for two reasons. The leading coefficients may stay in a proper ideal of $R$, or some element of positive degree in $t$ may commute with everything.
+
+Let us repeat the computation with $f=x^2t^2$. The commutator with $t$ gives $tf-ft=2x\,t^2$, and a second one gives $2t^2$. The coefficient is now a constant. The commutator with $x$ gives $2(t^2x-xt^2)=4t$, and one more gives $4$. In characteristic zero $4$ is invertible, so the ideal is again the whole ring. In characteristic $2$ the first commutator is already zero, and the argument gives nothing.
 
 We need names for these situations. A graded ring is **gr-simple** if it has no graded ideals except $0$ and itself. The prefix $\delta$ restricts attention to ideals stable under $\delta$. For instance, in characteristic zero $k[x]$ is not gr-simple, since every $(x^n)$ is a graded ideal, but it is $\delta$-gr-simple for $\delta=d/dx$. Differentiating $x^n$ repeatedly leads to a nonzero constant. A **graded field** is a graded ring in which every nonzero homogeneous element is invertible.
 
@@ -198,6 +224,8 @@ Let $R$ be a $\Gamma$-graded ring, $\gamma\in C_\Gamma(\Gamma_R)$ and $\delta\in
 :::
 
 The first statement is Jordan's criterion in graded form. It replaces a question about polynomials of every degree in $t$ by two checks on $R$. For the Weyl algebra in characteristic zero both hold: $k[x]$ is $\delta$-gr-simple, and $d/dx$ is outer because $k[x]$ is commutative and all its inner derivations are zero.
+
+To apply it, we check two things. First, we take a nonzero homogeneous element of $R$ and see whether, by multiplying it and applying $\delta$ several times, we can always reach $1$. Second, we ask whether $\delta$ is a commutator with some element of degree $\gamma$. If the first answer is yes and the second is no, the ring is gr-simple.
 
 The second statement has no hypothesis on the characteristic and is modelled on the criterion of Öinert, Richter and Silvestrov. Its assumption on the centre holds automatically when $\Gamma$ is abelian. We omit the other parts of the theorem, which treat stability under the three operations of Theorem 1.9 and a two-step construction $R[t;0][s;d/dt]$.
 
@@ -239,9 +267,9 @@ Let $R$ be a $\Gamma$-graded ring, $\gamma\in C_\Gamma(\Gamma_R)$ and $\delta\in
 - If $R$ is gr-right-Noetherian, then so is $R[t;\delta]$, and likewise on the left.
 :::
 
-For $\delta=0$ the last statement is a graded Hilbert basis theorem. In the first one, the derivation can repair a defect of $R$, as a small example shows.
+For $\delta=0$ the last statement is a graded Hilbert basis theorem. In the first one, the derivation can compensate a defect of $R$, as a small example shows.
 
-::: example A derivation that repairs a nilpotent ideal
+::: example A nilpotent ideal that is not stable
 Let $k$ have characteristic $2$ and $R=k[x]/(x^2)$ with $\deg x=1$. Since $(x^2)'=2x=0$, the derivative $\delta=d/dx$ is well defined on $R$. The graded ideal $(x)$ has square zero, so $R$ is not gr-prime. But $\delta(x)=1$, so $(x)$ is not $\delta$-stable, and the only $\delta$-stable graded ideals are $0$ and $R$. Hence $R$ is $\delta$-gr-prime, and $R[t;\delta]$ is gr-prime by the theorem. One sees the effect on a product:
 $$x\,t\,x=x(xt+1)=x\neq0,\qquad\text{although }x\cdot x=0 .$$
 :::
@@ -312,7 +340,7 @@ By the first part of Theorem 1.10, $R[t;\delta]$ is gr-simple.
 
 ## Corners and Morita equivalence
 
-Two rings can be different and still have the same representation theory. This relation is Morita equivalence, and the basic example is a ring $B$ and its matrix ring $M_n(B)$. The last section of the paper asks whether the results survive under a graded form of this relation. It assumes that $\Gamma$ is abelian. An idempotent $\ell$, that is, an element with $\ell^2=\ell$, cuts out of a ring $T$ the corner $\ell T\ell$. It is full if the two-sided ideal it generates is the whole ring. Following Abrams, Ruiz and Tomforde (2023), two $\Gamma$-graded rings are *homogeneously graded equivalent*, written $A\approx_{\mathrm{hgr}}B$, if $A\cong_{\mathrm{gr}}\ell M_n(B)\ell$ for some $n$ and some full idempotent $\ell$ in the degree $e$ part of $M_n(B)$.
+Two rings can be different and still have the same representation theory. This relation is Morita equivalence, and the basic example is a ring $B$ and its matrix ring $M_n(B)$. The last section of the paper asks whether the results are preserved by a graded form of this relation. It assumes that $\Gamma$ is abelian. An idempotent $\ell$, that is, an element with $\ell^2=\ell$, cuts out of a ring $T$ the corner $\ell T\ell$. It is full if the two-sided ideal it generates is the whole ring. Following Abrams, Ruiz and Tomforde (2023), two $\Gamma$-graded rings are *homogeneously graded equivalent*, written $A\approx_{\mathrm{hgr}}B$, if $A\cong_{\mathrm{gr}}\ell M_n(B)\ell$ for some $n$ and some full idempotent $\ell$ in the degree $e$ part of $M_n(B)$.
 
 ::: theorem Theorem 1.14 (Morita invariance)
 Let $\Gamma$ be abelian, $R$ a $\Gamma$-graded ring and $\delta\in\mathrm{Der}_\gamma(R)$.

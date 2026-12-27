@@ -17,11 +17,19 @@ What happens if the variables do not commute? Take two variables with $x^2=y^2=0
 $$(x+y)^2=xy+yx=(1+q)\,xy .$$
 For $q=1$ the variables commute and the square is nonzero. For $q=-1$ the square vanishes and the mechanism breaks down. For every other $q$ the variables do not commute, and the square is still nonzero.
 
-So the mechanism can survive without commutativity, and it can also fail. The paper, written with Asmae El-Baz, gives conditions under which it survives for general noncommutative operators. It then checks these conditions, or replaces them, for finite groups of symmetries, for deformed multiplications like the one above, and for the divided differences attached to reflections.
+So the mechanism may work without commutativity, and it may also fail. The paper, written with Asmae El-Baz, gives conditions under which it works for general noncommutative operators. It then checks these conditions, or replaces them, for finite groups of symmetries, for deformed multiplications like the one above, and for the divided differences attached to reflections.
 
 <!--more-->
 
-## A row of numbers explained by one map
+## The problem in simple words
+
+We start from a list of numbers that rises, reaches a peak and comes down symmetrically. Such lists appear in many places in mathematics, and one would like to know why they have this shape. The idea of the Lefschetz theory is to replace each number by a space of that dimension, and to find one operator that carries each space to the next one. If the operator loses nothing before the middle, the numbers cannot decrease there. If its powers match the spaces on the left with those on the right, the list is symmetric.
+
+This idea was developed for multiplications that commute, where $ab=ba$. In many situations other operators are present, and they do not commute with each other. A group of symmetries is the first example: turning an object and then reflecting it is not the same as reflecting it and then turning it. The paper asks what remains true when such operators are allowed to act together with the multiplications.
+
+The answer has three parts, one for each kind of operator: symmetries, deformed multiplications, and operators that go down instead of up. We first explain the commutative case on an example with four basis elements. We return to this small example in several of the later sections, so that the new notions can be checked by hand.
+
+## The row $1,4,6,4,1$ and one linear map
 
 ```tikz The products of $k$ distinct variables among four, one dot for each. Multiplication by $\ell$ moves one column to the right. The powers $\ell^4$ and $\ell^2$ are bijections between columns of the same height.
 \begin{tikzpicture}[>=Latex,line width=.6pt,every node/.style={font=\small}]
@@ -41,15 +49,19 @@ The case of three variables fits on a line. In degree one the basis is $x_1,x_2,
 $$\begin{pmatrix}1&1&0\\1&0&1\\0&1&1\end{pmatrix},\qquad \det=-2 .$$
 The determinant is nonzero, so the two spaces have the same dimension for a reason that does not involve counting.
 
+For four variables, the powers of $\ell$ can also be computed. The product $\ell^4$ contains each of the $24$ orders of $x_1,x_2,x_3,x_4$ once, and all other terms contain a square, which is zero. Hence $\ell^4=24\,x_1x_2x_3x_4$, and $\ell^4$ carries degree $0$ onto degree $4$. For $\ell^2$ from degree one to degree three, let $y_m$ be the product of the three variables other than $x_m$. In $\ell^2x_1$ we may multiply $x_1$ by any two different variables among the other three, in two orders. This gives
+$$\ell^2x_1=2\,(y_2+y_3+y_4),$$
+and similarly for $x_2,x_3,x_4$. The matrix has $0$ on the diagonal and $2$ elsewhere. Its determinant is $-48$, so $\ell^2$ is a bijection. These are the two curved arrows of the figure.
+
 This way of proving inequalities has a much larger range than binomial coefficients. When a row of numbers is the row of dimensions of the pieces of an algebra, it is enough to find one element $\ell$ whose powers are bijections between opposite pieces. Then the row is symmetric, and it increases up to the middle, because a power of $\ell$ that is injective has an injective first factor. The hard part is to prove that such powers are bijective.
 
 ::: plain
-A symmetric row of numbers that rises and then falls is often the shadow of a map. If each number counts a basis of a space, and if one multiplication moves from each space to the next in a reversible way as far as the middle, the pattern of the numbers follows. The paper studies the multiplication, and what remains of its properties when the order of the factors matters.
+A symmetric row of numbers that rises and then falls often comes from a map. If each number counts a basis of a space, and if one multiplication moves from each space to the next in a reversible way as far as the middle, the pattern of the numbers follows. The paper studies the multiplication, and what remains of its properties when the order of the factors matters.
 :::
 
-## The commutative package on a small algebra
+## Lefschetz modules on a small algebra
 
-We now fix the vocabulary on the smallest interesting example, $A=\mathbb R[x,y]/(x^2,y^2)$, which has basis $1,x,y,xy$.
+We now fix the vocabulary on a small example, $A=\mathbb R[x,y]/(x^2,y^2)$, which has basis $1,x,y,xy$.
 
 A **graded algebra** is an algebra split into spaces $A^0,A^1,A^2,\dots$ such that the product of an element of $A^i$ and an element of $A^j$ lies in $A^{i+j}$. Here $A^0$ is spanned by $1$, $A^1$ by $x$ and $y$, and $A^2$ by $xy$. Three properties matter.
 
@@ -58,6 +70,8 @@ A **graded algebra** is an algebra split into spaces $A^0,A^1,A^2,\dots$ such th
 **Hard Lefschetz.** Let $\eta=\alpha x+\beta y$ with $\alpha,\beta>0$. Then $\eta^2=2\alpha\beta\,xy$, so $\eta^2\colon A^0\to A^2$ is a bijection.
 
 **Hodge–Riemann relations.** Hard Lefschetz says that certain maps are bijective. The Hodge–Riemann relations add signs. In degree zero, $Q(1,\eta^2\cdot 1)=2\alpha\beta$ is positive. In degree one, look at the kernel of $\eta\colon A^1\to A^2$. It is the line spanned by $u=\alpha x-\beta y$, and $-Q(u,u)=2\alpha\beta$ is again positive. The rule is that the sign alternates with the degree, once one restricts to the kernel of the appropriate power of $\eta$. The elements of this kernel are called **primitive**.
+
+With $\alpha=\beta=1$ the numbers are easy to follow. We have $\eta=x+y$ and $\eta^2=2\,xy$. The element $u=x-y$ satisfies $\eta u=x^2-y^2=0$, so it is primitive. Its square is $u^2=-2\,xy$, hence $Q(u,u)=-2$. On the other hand $Q(\eta,\eta)=2$. The space $A^1$ is therefore cut into two lines, one on which $Q$ is positive and one on which it is negative, and the position of $\eta$ tells us which is which.
 
 ```tikz The plane $A^1$ with the point $ax+by$ at $(a,b)$. The form $Q(u,u)=2ab$ is positive on the green region and negative on the orange one. The element $\eta$ lies in the open quadrant $K_A$, and the line killed by $\eta$ lies in the region where $Q$ is negative.
 \begin{tikzpicture}[>=Latex,line width=.6pt,every node/.style={font=\small}]
@@ -112,13 +126,15 @@ There are three reasons to want more.
 - *Deformed multiplications.* The algebra with $yx=q\,xy$ is obtained from $\mathbb R[x,y]/(x^2,y^2)$ by changing the product and nothing else. Such a change is called a Zhang twist.
 - *Divided differences.* On the cohomology of a flag variety, the operators $f\mapsto (f-s(f))/\alpha_s$ attached to reflections lower the degree by one. They do not commute with multiplications.
 
-The repair is familiar from matrices. For the dot product on $\mathbb R^n$, the relation is $(Mu)\cdot v=u\cdot(M^{T}v)$, and the transpose reverses products, $(MN)^{T}=N^{T}M^{T}$. This is why the relation holds for all matrices without forcing them to commute. The abstract version of the transpose is the following. A **graded anti-involution** of a graded algebra $C$ is a degree-preserving linear map $\theta$ with $\theta(ab)=\theta(b)\theta(a)$ and $\theta^2=\mathrm{id}$. A form is **$\theta$-invariant** if $Q(cu,v)=Q(u,\theta(c)v)$. The computation above now returns $\theta(ab)=\theta(b)\theta(a)$, which is already known, and gives no constraint.
+The solution is familiar from matrices. For the dot product on $\mathbb R^n$, the relation is $(Mu)\cdot v=u\cdot(M^{T}v)$, and the transpose reverses products, $(MN)^{T}=N^{T}M^{T}$. This is why the relation holds for all matrices without forcing them to commute. The abstract version of the transpose is the following. A **graded anti-involution** of a graded algebra $C$ is a degree-preserving linear map $\theta$ with $\theta(ab)=\theta(b)\theta(a)$ and $\theta^2=\mathrm{id}$. A form is **$\theta$-invariant** if $Q(cu,v)=Q(u,\theta(c)v)$. The computation above now returns $\theta(ab)=\theta(b)\theta(a)$, which is already known, and gives no constraint.
 
 ::: plain Three replacements
 In the commutative theory an operator can be moved from one side of the form to the other without change. In the paper it may be moved at the cost of a transposition. In the same way, the power of an element becomes a product of slightly different elements when the multiplication is deformed. Finally, the numbers that count identical pieces become representations when a group acts. Each replacement keeps the conclusions, under conditions that are stated below.
 :::
 
 ## Strings and the perverse filtration
+
+In this section, we recall how a Lefschetz module is cut into pieces over a smaller algebra.
 
 The decomposition theorem concerns a smaller algebra $B\subseteq A$, generated by elements of the closure of $K_A$. In geometry, $B$ plays the role of the classes pulled back from the target of a morphism. We want to cut $M$ into pieces stable under $B$ and to see that each piece is again a Lefschetz module.
 
@@ -127,6 +143,8 @@ Two cones go with $B$. The first is $K_B$, the interior in $B^1$ of $\overline{K
 Split $M$ into graded $B$-modules that cannot be split further. Such modules are called **indecomposable**. Each piece occupies an interval of degrees, and we record the sum of its lowest and highest degrees, which is twice the position of its centre. The **perverse filtration** puts in $P_j$ all pieces for which this sum is at most $j$. The splitting involves choices, but the subspaces $P_0\subseteq P_1\subseteq\cdots$ do not depend on them. The successive quotients $P_j/P_{j-1}$ form the **associated graded** $\mathrm{Gr}$. It has two indices, the degree $i$ and the perverse index $j$.
 
 For $A=M=\mathbb R[x,y]/(x^2,y^2)$ and $B$ generated by $x$, multiplication by $x$ gives two strings, $1\to x$ and $y\to xy$. The first occupies degrees $0$ and $1$, with sum $1$. The second occupies degrees $1$ and $2$, with sum $3$. Multiplication by $y$ goes from the first string to the second.
+
+Let us read the filtration on this example. No piece has sum $0$, so $P_0=0$. The string $1\to x$ has sum $1$, so $P_1=P_2$ is spanned by $1$ and $x$. The second string enters at $3$, and $P_3$ is the whole algebra. The level of an element thus records which string it belongs to, and its degree records its place in the string.
 
 ```tikz The two strings for $B=\mathbb R\oplus\mathbb Rx$. Solid arrows are multiplication by $x$ and stay at the same height $j$. Dashed arrows are multiplication by $y$ and raise the height by $2$.
 \begin{tikzpicture}[>=Latex,line width=.6pt,every node/.style={font=\small},x=2.6cm,y=.85cm]
@@ -153,11 +171,15 @@ Fix a Lefschetz module $(M,Q)$ of degree $d$ over $(A,K_A)$ and $B$ as above. Le
 
 The first two say that $C$ and the form fit together. The third says that $C$ respects the levels of the filtration. The last one asks that a single relative Lefschetz element commute with $C$.
 
+We check these conditions on our small example. Let $s$ be the exchange of $x$ and $y$ on $A=M=\mathbb R[x,y]/(x^2,y^2)$, let $B=\mathbb R$, and let $C$ be the algebra spanned by $1$ and $s$, with $\theta(s)=s$. Exchanging the variables in both factors of a product does not change the coefficient of $xy$, so $Q(su,sv)=Q(u,v)$. Since $s^2=1$, this is the same as $Q(su,v)=Q(u,sv)$, which is (A1). Condition (A2) is clear because $B$ consists of numbers. Here $B$ has only degree $0$, so the level of an element is twice its degree, and $s$ preserves degrees. This gives (A3). For (A4) we need an element of the cone that commutes with $s$. The element $x+y$ has this property, and $x+2y$ does not.
+
 ::: theorem Theorem A (decomposition with an anti-involution)
 Assume (A1)–(A4). Then $M\simeq\mathrm{Gr}$ as graded $C$-modules. Every indecomposable graded $C$-module summand $L$ of $M$ is, up to a shift, a Lefschetz module over $(B,K_B)$ for a $\theta$-invariant symmetric form. This form is unique up to a nonzero scalar among the $\theta$-invariant symmetric forms on $L$ that vanish on $L^i\times L^j$ unless $i+j$ is the sum of the lowest and highest degrees of $L$. Moreover $\mathrm{Hom}_C(L,L)$ is isomorphic to $\mathbb R$, $\mathbb C$ or $\mathbb H$.
 :::
 
 For $C=B$ this is the commutative decomposition. The gain is that $C$ can be noncommutative, so a piece $L$ carries all the operators of $C$ and still has a duality and a sign rule.
+
+In the example of the exchange, $s$ fixes $1$, $xy$ and $x+y$, and it changes the sign of $x-y$. So $A^1$ splits into two lines. Without $s$, every way of cutting the plane $A^1$ into two lines is allowed, and nothing distinguishes one from another. With $s$, only the lines of $x+y$ and of $x-y$ are possible. The form is $2$ on $x+y$ and $-2$ on $x-y$, so on each piece it has a sign, as the theorem says.
 
 The proof has two halves. Consider first the Lefschetz modules of a fixed degree over an algebra with anti-involution. The kernel $Y$ of a morphism between two of them inherits a nondegenerate form. Its orthogonal $Y^{\perp}$ is then a complement, and it is stable under $C$, because $Q(cz,y)=Q(z,\theta(c)y)=0$ for $z\in Y^\perp$ and $y\in Y$. This is the place where $\theta$ is used. So every kernel splits off, and the category is semisimple (Proposition 3.2). Schur's lemma and Frobenius' theorem on real division algebras then give the three possible endomorphism algebras.
 
@@ -174,6 +196,8 @@ Condition (A3) is necessary for the conclusion. Condition (A4) is not. The sign 
 Let a finite group $G$ act on $A$ by graded algebra automorphisms and on $M$ by graded linear maps, with
 $$\begin{aligned}g(au)&=g(a)g(u),& Q(gu,gv)&=Q(u,v),\\ g(K_A)&=K_A,& g(B)&=B.\end{aligned}$$
 The **skew group algebra** $B\rtimes G$ consists of the sums of products $bg$, with the rule $g\,b=g(b)\,g$. It acts on $M$, and $\theta(bg)=g^{-1}(b)\,g^{-1}$ is an anti-involution. An element commuting with $G$ is obtained by averaging. If $\eta_0$ is in the convex set $K_{A/B}$, so is the mean of the elements $g(\eta_0)$, and it is fixed by $G$. This gives (A4), and Theorem A applies.
+
+In the example of the exchange, start with $\eta_0=x+2y$. Its image under $s$ is $2x+y$. The mean of the two is $\tfrac32(x+y)$. It is still in the cone, because the cone is convex, and it is now fixed by $s$.
 
 A finer question is how the pieces over $B$ assemble into pieces over $B\rtimes G$. For a graded $B$-module $N$, write ${}^gN$ for the same space with $b$ acting as $g^{-1}(b)$. The group permutes the pieces $N$ up to isomorphism, and the elements $h$ with ${}^hN\simeq N$ form the stabiliser $H$. Each $h\in H$ gives an isomorphism ${}^hN\to N$. These isomorphisms may or may not compose like the elements of $H$. The defect is a sign for each pair of elements, and it is recorded by a class in a cohomology group.
 
@@ -198,7 +222,7 @@ This is Clifford theory in the form given by Dade in the 1980s, where one starts
 
 The class can be nontrivial. Let $B=\mathbb R\oplus V$, where $V$ is the space of symmetric $2\times 2$ matrices with zero product, and let $N=\mathbb R^2\oplus\mathbb R^2$ with $X\in V$ sending $(v,w)$ to $(0,Xv)$. Conjugation by
 $$\sigma_a=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\quad\text{and}\quad \sigma_b=\begin{pmatrix}0&1\\1&0\end{pmatrix}$$
-gives an action of $(\mathbb Z/2)^2$ on $B$. These two conjugations commute, but $\sigma_a\sigma_b=-\sigma_b\sigma_a$. On $N$ the two corresponding isometries anticommute, and no rescaling repairs this. The module $N$ does not extend, whereas the sum of two copies of $N$ does.
+gives an action of $(\mathbb Z/2)^2$ on $B$. These two conjugations commute, but $\sigma_a\sigma_b=-\sigma_b\sigma_a$. On $N$ the two corresponding isometries anticommute, and no rescaling changes this. The module $N$ does not extend, whereas the sum of two copies of $N$ does.
 
 ## The Fano plane, decomposed
 
@@ -251,7 +275,9 @@ Without the group, the seven points and seven lines break into small strings, an
 
 ## Twisting the multiplication
 
-We come back to $yx=q\,xy$. There are two ways to go from $1$ to $xy$ by multiplying on the left, and they no longer have the same weight.
+In this section, we treat the second kind of noncommutativity, which comes from a change of the product.
+
+The example is again $yx=q\,xy$. There are two ways to go from $1$ to $xy$ by multiplying on the left, and they no longer have the same weight.
 
 ```tikz Left multiplication by $x+y$ in the algebra with $yx=q\,xy$. The square of $x+y$ adds the two paths from $1$ to $xy$, of weights $1$ and $q$. The sum $1+q$ vanishes for $q=-1$.
 \begin{tikzpicture}[>=Latex,line width=.8pt,every node/.style={font=\small}]
@@ -269,6 +295,10 @@ We come back to $yx=q\,xy$. There are two ways to go from $1$ to $xy$ by multipl
 This algebra is a deformation of the commutative one by an automorphism. Let $\tau$ be a graded automorphism of $A$, that is, a bijective linear map that preserves degrees and products. The **Zhang twist** $A^\tau$ is the space $A$ with the new product
 $$a\star b=a\,\tau^{\lvert a\rvert}(b),$$
 where $\lvert a\rvert$ is the degree of $a$. The second factor is modified before it is multiplied. For $\tau(x)=qx$ and $\tau(y)=y$ on $\mathbb R[x,y]/(x^2,y^2)$ we get $y\star x=q\,xy$ and $x\star y=xy$, which is the algebra of the opening.
+
+We can check that this explains the first computation of the post. The square of $x+y$ for the new product is
+$$(x+y)\star(x+y)=(x+y)\,(qx+y)=xy+q\,xy=(1+q)\,xy .$$
+The commutative algebra has not changed. What has changed is that the square of $x+y$ is now a product of two different elements, $x+y$ and $qx+y$. For $q>0$ both lie in the cone. For $q<0$ the second one does not.
 
 A graded $A$-module $M$ becomes a graded $A^\tau$-module $M_\tau$ with the action $a\triangleright m=\tau^{-\lvert a\rvert-\lvert m\rvert}(a)\,m$. The two categories of graded modules are identified in this way, so decompositions can be transported freely. Powers cannot, since
 $$\ell^{\star e}=\ell\,\tau(\ell)\cdots\tau^{e-1}(\ell)$$
@@ -335,6 +365,8 @@ with determinant $-(q_{13}+q_{12}q_{23})$. For $q_{ij}=1$ we recover $-2$. For $
 
 Call $q$ a *positive coboundary* if $q_{ij}>0$ and $q_{ij}q_{jl}=q_{il}$ for all $i<j<l$. This means that $q_{ij}=\rho_i/\rho_j$ for some positive numbers $\rho_1,\dots,\rho_n$, one for each variable.
 
+For instance, $\rho=(4,2,1)$ gives $q_{12}=2$, $q_{23}=2$ and $q_{13}=4$. The determinant above is then $-(4+4)=-8$, and $\ell$ is bijective from degree one to degree two. Changing the sign of $q_{13}$ alone gives the example where the determinant vanishes.
+
 ::: theorem Theorem D (truncated quantum affine spaces)
 Let $K$ be the cone of positive linear combinations of $x_1,\dots,x_n$ in $A_q^1$.
 
@@ -348,13 +380,15 @@ Part 1 is Theorem C, because the coboundary condition describes exactly the alge
 $$L_{\ell'}\otimes 1+c\,\lambda^{\deg}\otimes T ,$$
 where $L_{\ell'}$ is multiplication by $\ell'$ on $R'$ and $T$ is multiplication by $t$ on the polynomials in $t$. This has the shape $E\otimes 1+K\otimes E$, the rule by which the quantum group $U_v(\mathfrak{sl}_2)$, with $v^2=\lambda$, acts on a tensor product. When $\lambda$ is $1$ or not a root of unity, its finite-dimensional representations behave as in the classical case, and the powers of $E$ are isomorphisms between opposite weight spaces. The only real roots of unity are $1$ and $-1$, hence the exclusion of $-1$.
 
-## An operator that goes down
+## Lowering operators and Demazure operators
 
 So far the operators preserve or raise the perverse index. On $\mathrm{Gr}$ there is also a canonical way to go down. A general fact on $\mathfrak{sl}_2$, the Jacobson–Morozov argument, says that $\eta\ast$ is the raising operator of a unique triple on $\mathrm{Gr}$ whose weight operator acts by $j-d$. Its lowering operator $f_\eta$ goes from $(i,j)$ to $(i-1,j-2)$. When there are only two levels, $f_\eta$ is the inverse of $\eta\ast$ from the lower to the upper one. In general $f_\eta$ is only known through this uniqueness.
 
 For reflections it is a classical operator. A **Coxeter group** of finite type is a finite group $W$ generated by reflections of a real vector space, for instance the group $S_n$ permuting coordinates. Its **coinvariant algebra** is the algebra of polynomials modulo the ideal generated by the invariant polynomials of positive degree. A simple reflection $s$ with root $\alpha_s$ defines the **Demazure operator**
 $$\partial_s(f)=\frac{f-s(f)}{\alpha_s}.$$
 When $s$ exchanges $x_1$ and $x_2$, we have $\alpha_s=x_1-x_2$, so $\partial_s(x_1)=1$ and $\partial_s(x_1^2)=x_1+x_2$. The operator lowers degrees by one, like a derivative, and satisfies the twisted Leibniz rule $\partial_s(fg)=\partial_s(f)g+s(f)\partial_s(g)$.
+
+The twisted Leibniz rule can be tested on $f=g=x_1$. The right side is $\partial_s(x_1)\,x_1+s(x_1)\,\partial_s(x_1)=x_1+x_2$, which is $\partial_s(x_1^2)$. A polynomial that is symmetric in $x_1$ and $x_2$ is sent to zero, because $f-s(f)=0$. The result $\partial_s(f)$ is itself symmetric, so applying $\partial_s$ twice always gives zero.
 
 ::: theorem Theorem E (Demazure operators)
 Let $M$ be the coinvariant algebra of a finite Coxeter group $W$, a Lefschetz module over itself for the open dominant cone by Elias and Williamson. Let $s$ be a simple reflection with Demazure operator $\partial_s$, and let $B$ be the subalgebra generated by the facet of the closed dominant cone orthogonal to the simple coroot $\alpha_s^\vee$. Then $\partial_s$ shifts the perverse filtration by $-2$, and it induces the operator $\langle\eta,\alpha_s^\vee\rangle f_\eta$ on $\mathrm{Gr}$ for every $\eta\in K_{A/B}$. The multiplications and $\partial_s$ generate a subalgebra of $\mathrm{End}_{\mathbb R}(M)$ isomorphic to $M[t;s,\partial_s]/(t^2)$.
