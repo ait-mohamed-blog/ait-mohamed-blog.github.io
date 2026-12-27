@@ -1,0 +1,173 @@
+{
+ "width": 1120,
+ "height": 600,
+ "nodes": [
+  {
+   "slug": "homogeneous-derivations",
+   "x": 95,
+   "y": 205,
+   "lines": [
+    "Homogeneous",
+    "derivations"
+   ]
+  },
+  {
+   "slug": "generalized-homogeneous-derivations",
+   "x": 250,
+   "y": 80,
+   "lines": [
+    "Generalized homo-",
+    "geneous derivations"
+   ]
+  },
+  {
+   "slug": "graded-differential-polynomial-rings",
+   "x": 405,
+   "y": 205,
+   "lines": [
+    "Graded differential",
+    "polynomial rings"
+   ]
+  },
+  {
+   "slug": "group-graded-ore",
+   "x": 620,
+   "y": 80,
+   "lines": [
+    "Group-graded",
+    "Ore extensions"
+   ]
+  },
+  {
+   "slug": "dual-reflection-groups-ore",
+   "x": 810,
+   "y": 205,
+   "lines": [
+    "Dual reflection",
+    "groups"
+   ]
+  },
+  {
+   "slug": "lefschetz-noncommutative",
+   "x": 1025,
+   "y": 80,
+   "lines": [
+    "Lefschetz modules",
+    "over noncommu-",
+    "tative algebras"
+   ]
+  },
+  {
+   "slug": "section-ideals-ore",
+   "x": 620,
+   "y": 325,
+   "lines": [
+    "Section ideals",
+    "and ramification"
+   ]
+  },
+  {
+   "slug": "one-shifted-coisotropics",
+   "x": 405,
+   "y": 530,
+   "lines": [
+    "1-shifted",
+    "coisotropics"
+   ]
+  },
+  {
+   "slug": "curves-radko-surfaces",
+   "x": 715,
+   "y": 450,
+   "lines": [
+    "Curves in",
+    "Radko surfaces"
+   ]
+  },
+  {
+   "slug": "decorated-quiver-varieties",
+   "x": 1025,
+   "y": 530,
+   "lines": [
+    "Decorated",
+    "quiver varieties"
+   ]
+  }
+ ],
+ "edges": [
+  [
+   "homogeneous-derivations",
+   "generalized-homogeneous-derivations"
+  ],
+  [
+   "homogeneous-derivations",
+   "graded-differential-polynomial-rings"
+  ],
+  [
+   "generalized-homogeneous-derivations",
+   "graded-differential-polynomial-rings"
+  ],
+  [
+   "graded-differential-polynomial-rings",
+   "group-graded-ore"
+  ],
+  [
+   "graded-differential-polynomial-rings",
+   "dual-reflection-groups-ore"
+  ],
+  [
+   "group-graded-ore",
+   "dual-reflection-groups-ore"
+  ],
+  [
+   "graded-differential-polynomial-rings",
+   "section-ideals-ore"
+  ],
+  [
+   "group-graded-ore",
+   "section-ideals-ore"
+  ],
+  [
+   "graded-differential-polynomial-rings",
+   "lefschetz-noncommutative"
+  ],
+  [
+   "group-graded-ore",
+   "lefschetz-noncommutative"
+  ],
+  [
+   "dual-reflection-groups-ore",
+   "lefschetz-noncommutative"
+  ],
+  [
+   "one-shifted-coisotropics",
+   "curves-radko-surfaces"
+  ],
+  [
+   "one-shifted-coisotropics",
+   "decorated-quiver-varieties"
+  ],
+  [
+   "curves-radko-surfaces",
+   "decorated-quiver-varieties"
+  ]
+ ],
+ "themes": [
+  [
+   "section-ideals-ore",
+   "curves-radko-surfaces"
+  ]
+ ],
+ "labels": [
+  {
+   "x": 12,
+   "y": 26,
+   "text": "Algebra"
+  },
+  {
+   "x": 12,
+   "y": 470,
+   "text": "Geometry"
+  }
+ ]
+}
