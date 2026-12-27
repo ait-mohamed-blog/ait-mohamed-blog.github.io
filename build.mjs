@@ -83,7 +83,7 @@ function shell({ root, here, title, summary, main }) {
 <script>window.BLOG=${JSON.stringify({ endpoint: site.commentsEndpoint, author: site.title.replace(/ Blog$/, '') }).replace(/</g, '\\u003c')};
 window.MathJax={loader:{load:['ui/safe']},tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']],macros:{g:'\\\\mathfrak{g}',R:'\\\\mathbb{R}',Z:'\\\\mathbb{Z}'}},options:{ignoreHtmlClass:'nomath'}};</script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" async></script>
-<script src="${root}assets/applets.js" defer></script><script src="${root}assets/comments.js" defer></script>
+<script src="${root}assets/applets.js" defer></script><script src="${root}assets/motion.js" defer></script><script src="${root}assets/comments.js" defer></script>
 </head>
 <body class="${here}">
 <a class="skip" href="#main">Skip to content</a>${header(root, here)}
@@ -111,7 +111,7 @@ function build(out) {
   for (const d of ['posts', 'assets']) fs.mkdirSync(path.join(out, d), { recursive: true });
   const canonical = f => site.url + (f === 'index.html' ? '' : f);
   const write = (f, s) => fs.writeFileSync(path.join(out, f), f.endsWith('.html') ? s.replace('</title>', `</title>\n<link rel="canonical" href="${canonical(f)}">`) : s);
-  for (const f of ['base.css', 'tableau.css', 'applets.js', 'comments.js']) fs.copyFileSync(at('assets', f), path.join(out, 'assets', f));
+  for (const f of ['base.css', 'tableau.css', 'applets.js', 'motion.js', 'comments.js']) fs.copyFileSync(at('assets', f), path.join(out, 'assets', f));
   write('index.html', shell({ root: '', here: 'home', title: site.title, main: home() }));
   write('papers.html', shell({ root: '', here: 'papers', title: `Papers | ${site.title}`, main: `<h1>How the papers are connected</h1><p class="lead">An arrow from one paper to another means that the second cites the first. The dashed line marks a shared subject: logarithmic Poisson structures appear on both sides. Select a paper to read about it.</p>${graph('')}<ul class="list papers">${papers.map(paperLine).join('')}</ul>` }));
   if (OPEN) write('discussion.html', shell({ root: '', here: 'discussion', title: `Discussion | ${site.title}`, summary: 'Ask a question, comment on a paper or suggest a topic. No account needed.', main: `<h1>Discussion</h1><p class="lead">Ask a question, comment on a paper, or write to me about a topic you would like to discuss. No account is needed.</p><section id="discussion"><noscript>The discussion needs JavaScript.</noscript></section>` }));

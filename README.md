@@ -35,7 +35,7 @@ Un diagramme s'écrit en TikZ ou tikz-cd, avec sa légende sur la première lign
 
 Couleurs prêtes : `leaf`, `rust`, `ochre`, `mute`, et les fonds `tint`, `sand`.
 
-Il est converti en image à la construction et gardé dans `diagrams/`.
+Il est converti en image à la construction et gardé dans `diagrams/`. S'il contient des flèches, il s'anime tout seul (`assets/motion.js`), avec les boutons Pause et Replay.
 
 ## Relier les articles
 
