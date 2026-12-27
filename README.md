@@ -1,6 +1,6 @@
 # Ait Mohamed Blog
 
-Articles expliqués, problèmes, diagrammes, posters, commentaires sans compte.
+Articles expliqués, diagrammes, discussion et commentaires sans compte.
 
 En ligne : https://ait-mohamed-blog.github.io/
 
@@ -14,11 +14,7 @@ En ligne : https://ait-mohamed-blog.github.io/
 npm run new -- "Titre de l'article"
 ```
 
-```bash
-npm run new -- --problem "Titre du problème"
-```
-
-On écrit dans le fichier créé (`posts/` ou `problems/`), en Markdown avec LaTeX entre `$`. On peut aussi créer le fichier directement sur github.com.
+On écrit dans le fichier créé dans `posts/`, en Markdown avec LaTeX entre `$`. On peut aussi créer le fichier directement sur github.com.
 
 - Ce qui précède `<!--more-->` s'affiche sur la page d'accueil.
 - `draft: true` empêche la publication. Supprimer la ligne pour publier.
@@ -41,16 +37,6 @@ Couleurs prêtes : `leaf`, `rust`, `ochre`, `mute`, et les fonds `tint`, `sand`.
 
 Il est converti en image à la construction et gardé dans `diagrams/`.
 
-## Ajouter un poster
-
-Écrire `posters/src/nom-du-texte.md` (copier un poster existant), avec le même nom que l'article expliqué. Quatre parties : `=== left`, `=== stage` (question et figure), `=== below` (réponse et deux cas), `=== right` (résultats). Puis :
-
-```bash
-node poster.mjs nom-du-texte
-```
-
-La commande produit la page, le PDF A0 et l'image. La ligne `CHECK` donne la place libre dans chaque colonne : un nombre négatif signale un texte trop long. La page Posters se met à jour seule.
-
 ## Relier les articles
 
 `graph.json` contient le graphe de la page Papers : les sommets avec leur position, et les flèches (A vers B quand B cite A).
@@ -59,13 +45,17 @@ La commande produit la page, le PDF A0 et l'image. La ligne `CHECK` donne la pla
 
 Envoyer les changements sur la branche `main` (ou modifier un fichier directement sur github.com). Le blog se met à jour en une ou deux minutes.
 
-## Activer les commentaires (une fois, environ dix minutes)
+## Discussion et commentaires
 
-Les visiteurs n'ont pas besoin de compte. Les commentaires arrivent dans une feuille Google qui vous appartient.
+Les visiteurs n'ont pas besoin de compte. Les messages arrivent dans une feuille Google privée, et chacun vous est envoyé par courriel.
+
+- Un message paraît aussitôt, sauf s'il contient un lien (colonne `status` : `pending`, à remplacer par `approved`) ou s'il est privé (`private`).
+- Pour retirer un message : bouton « Remove » sur le blog une fois votre lien d'auteur ouvert, ou `hidden` dans la colonne `status`.
+
+Installation, une seule fois :
 
 1. Créer une feuille Google, puis Extensions > Apps Script.
-2. Remplacer le contenu par celui de `comments-server/Code.gs`.
+2. Remplacer le contenu par celui de `comments-server/Code.gs`, exécuter `setup` et accepter les autorisations.
 3. Déployer > Nouveau déploiement > Application Web. Exécuter en tant que : moi. Accès : tout le monde.
-4. Copier l'adresse qui finit par `/exec` dans `site.json`, champ `commentsEndpoint`.
-
-Chaque commentaire vous est envoyé par courriel. Il apparaît sur le blog quand vous écrivez `approved` dans la colonne `status`.
+4. Copier l'adresse qui finit par `/exec` dans `site.json`, champ `commentsEndpoint`. La page Discussion apparaît alors dans le menu.
+5. Ouvrir une fois le lien d'auteur reçu par courriel.
