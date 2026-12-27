@@ -38,6 +38,11 @@ figcaption { color: var(--muted); font-size: .9em; line-height: 1.45; margin-top
 .diagram svg { max-width: 100%; height: auto; }
 .diagram .draw { min-width: 0; }
 @media (max-width: 760px) { .diagram .draw { overflow-x: auto; padding-bottom: 6px; } .diagram .draw svg { max-width: none; width: clamp(min(100%, var(--w)), calc(var(--w) * .72), var(--w)) !important; } }
+.motion { display: flex; justify-content: center; gap: 6px; margin: 4px 0 0; }
+.motion button { font: 600 15px/1 var(--ui); min-height: 32px; padding: 0 10px; color: var(--muted); background: none; border: 0; border-radius: 4px; cursor: pointer; }
+.motion button:hover, .motion button:focus-visible { color: var(--link); background: var(--tint); }
+@media (pointer: coarse) { .motion button { min-height: 44px; padding: 0 16px; } }
+@media print { .motion { display: none; } }
 .applet > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: center; padding: 18px; background: var(--tint); border-radius: 4px; }
 .applet .stage svg { display: block; width: 100%; max-width: 340px; margin: auto; touch-action: pan-y; user-select: none; overflow: visible; }
 [data-applet="sphere"] svg { cursor: grab; }
