@@ -1,0 +1,34 @@
+/* Tableau : l'accueil est un diagramme au tableau, dont les flèches sont les textes. */
+:root { --bg: #fff; --ink: #14302a; --text: #222b29; --muted: #586662; --rule: #cfd8d5; --link: #0f6a55; --accent: #b3441e; --tint: #eef4f1; --board: #1b3a33; --chalk: #f1f5ee; --dust: #b5cbc1;
+  --body: "Alegreya", Georgia, serif; --head: var(--body); --ui: "Alegreya Sans", "Gill Sans", sans-serif; --size: 20px; --lead: 1.5; --small: 16px; }
+.board { background: var(--board); color: var(--chalk); } .board .in { width: min(1120px, 100% - 40px); margin: auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 30px; padding: 22px 0; }
+.board a { color: var(--chalk); } .board :focus-visible { outline-color: var(--chalk); } .board .title { margin: 0; font: 600 27px/1.2 var(--head); } .board nav { display: flex; flex-wrap: wrap; gap: 4px 24px; font: 17px/1.5 var(--ui); } .board nav [aria-current] { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 2px; }
+.map { position: relative; width: min(1000px, 100% - 40px); height: 330px; margin: 22px auto 0; padding-bottom: 46px; box-sizing: content-box; } .map svg { position: absolute; inset: 0; width: 100%; height: 330px; color: var(--dust); }
+.map a, .map span { position: absolute; transform: translate(-50%, -50%); text-align: center; } .map .v { font: 600 29px/1.12 var(--head); max-width: 34%; padding: 0 6px; background: var(--board); z-index: 1; } .map .a { font: italic 400 20px/1.2 var(--body); color: var(--dust); } .map a.a { color: #f0c987; }
+@media (min-width: 761px) { .map .v { width: max-content; } }
+.map a:hover { text-decoration: underline; }
+.nw { left: 18%; top: 48px; } .ne { left: 82%; top: 48px; } .sw { left: 18%; top: 282px; } .se { left: 82%; top: 282px; } .n { left: 50%; top: 26px; } .s { left: 50%; top: 306px; }
+.map .e { left: 80.5%; top: 165px; transform: translate(-100%, -50%); } .map .w { left: 19.5%; top: 165px; transform: translate(0, -50%); }
+.layout { width: min(1120px, 100% - 40px); margin: auto; padding: 46px 0 60px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 64px; } .cols h2 { font-size: 27px; margin-bottom: 16px; } .cols section > h2:not(:first-child) { margin-top: 40px; }
+.list li { margin-bottom: 22px; } .list time { order: 2; font-size: 15px; } .list .t { font: 600 22px/1.25 var(--head); } .poster span { display: block; margin-top: 8px; font: 17px/1.4 var(--ui); }
+body.posts main, body.problems main, #comments { max-width: 700px; } main > h1 { font-size: 40px; margin-bottom: 8px; } main > .lead { margin-bottom: 36px; } .teaser { margin-bottom: 46px; } .teaser h2 { font-size: 30px; }
+.post h1 { font-size: 46px; line-height: 1.08; }
+@media (min-width: 1080px) { /* légendes et remarques dans la marge */
+  .posts .prose, .problems .post .prose { position: relative; } .prose figure figcaption { float: right; clear: right; width: 290px; margin: 0 -350px 0 0; padding-top: 10px; border-top: 1px solid var(--rule); text-align: left; }
+  .prose figure { display: flow-root; overflow: visible; } .prose figure:has(figcaption) { display: grid; position: relative; } .prose figure figcaption { float: none; position: absolute; left: calc(100% + 60px); top: 0; margin: 0; }
+}
+footer { width: min(1120px, 100% - 40px); margin: auto; border-top: 1px solid var(--rule); padding: 20px 0 34px; }
+@media (max-width: 760px) { :root { --size: 19px; } .cols { grid-template-columns: minmax(0, 1fr); gap: 36px; } .post h1 { font-size: 34px; } .map { height: 330px; } .map .v { font-size: clamp(16px, 4.4vw, 24px); max-width: 38%; padding: 0 4px; } .map .a { font-size: 16px; } .map .n { width: 26%; top: 20px; } .map .s { width: 26%; top: 312px; } }
+.board .title { max-width: 640px; text-wrap: balance; }
+.papers main { max-width: none; } .papers main > .lead { max-width: 700px; }
+.list .ref { font: 16px/1.45 var(--ui); } .list.papers { max-width: 760px; margin-top: 44px; }
+.graph { overflow-x: auto; background: var(--board); border-radius: 4px; padding: 18px; } .graph svg { display: block; width: 100%; min-width: 760px; height: auto; }
+.graph .edge { stroke: var(--dust); stroke-width: 1.6; fill: none; marker-end: url(#gt); } .graph .theme { stroke: #f0c987; stroke-dasharray: 6 6; marker-end: none; }
+.graph rect { fill: var(--board); stroke: var(--dust); } .graph text { fill: var(--chalk); font: 600 18px var(--head); text-anchor: middle; } .graph .region { fill: #f0c987; font: italic 400 21px var(--body); text-anchor: start; }
+.graph a:hover rect, .graph a:focus-visible rect { stroke: #f0c987; stroke-width: 2.5; } .graph a:hover { text-decoration: none; }
+.graph svg:has(.node:hover) .edge { opacity: .25; } .graph svg .edge.lit { opacity: 1 !important; stroke: #f0c987; }
+.next { margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--rule); font: 18px/1.45 var(--ui); }
+.block.plain { background: #fbf4e8; border-left: 4px solid #f0c987; } .block.plain .label { color: var(--accent); }
+.posters main { max-width: none; } .posters main > .lead { max-width: 700px; } .posters figure { margin: 0; }
+div.posters { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 40px 44px; } div.posters.mini { grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 12px; }
